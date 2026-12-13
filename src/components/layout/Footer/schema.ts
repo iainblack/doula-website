@@ -19,7 +19,7 @@ export const footer = defineType({
               name: 'url',
               title: 'URL',
               type: 'string',
-              description: 'Use /about for internal pages, or a full URL (https://...) for external links.',
+              description: 'Use /about for internal pages, or a full URL (https://...) for external links. Leave blank to show plain text.',
             }),
           ],
           preview: {

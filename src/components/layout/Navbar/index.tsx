@@ -51,7 +51,7 @@ export function Navbar({ data }: { data: NavbarData | null }) {
         {/* Desktop nav links */}
         {data?.links && data.links.length > 0 && (
           <div className="hidden xl:flex items-center gap-8">
-            {data.links.map((link, i) => {
+            {data.links.filter(link => link.url).map((link, i) => {
               const isActive = pathname === link.url
               return (
                 <Link
@@ -67,7 +67,7 @@ export function Navbar({ data }: { data: NavbarData | null }) {
         )}
 
         {/* Desktop CTA */}
-        {data?.cta && (
+        {data?.cta?.url && (
           <Link
             href={data.cta.url}
             className="hidden xl:inline-flex bg-primary text-primary-foreground px-6 py-2 rounded font-body font-medium hover:opacity-90 transition-opacity active:scale-95 duration-200"
@@ -93,7 +93,7 @@ export function Navbar({ data }: { data: NavbarData | null }) {
       {/* Mobile/tablet dropdown */}
       {menuOpen && (
         <div className="xl:hidden bg-surface border-t border-border px-8 pb-6 flex flex-col gap-6 fixed inset-0 z-40 pt-20 overflow-y-auto">
-          {data?.links && data.links.map((link, i) => {
+          {data?.links && data.links.filter(link => link.url).map((link, i) => {
             const isActive = pathname === link.url
             return (
               <Link
@@ -106,7 +106,7 @@ export function Navbar({ data }: { data: NavbarData | null }) {
               </Link>
             )
           })}
-          {data?.cta && (
+          {data?.cta?.url && (
             <Link
               href={data.cta.url}
               className="bg-primary text-primary-foreground px-6 py-3 rounded font-body font-medium hover:opacity-90 transition-opacity active:scale-95 duration-200 text-center"

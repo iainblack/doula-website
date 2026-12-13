@@ -54,7 +54,7 @@ export function CtaBanner({
           )}
           {(primaryCta || secondaryCta) && (
             <div className="flex flex-wrap gap-4">
-              {primaryCta && (
+              {primaryCta?.url && (
                 <Link
                   href={primaryCta.url}
                   className="bg-primary text-primary-foreground px-10 py-4 rounded-lg font-body font-semibold hover:opacity-90 transition-opacity"
@@ -63,7 +63,7 @@ export function CtaBanner({
                   {primaryCta.label}
                 </Link>
               )}
-              {secondaryCta && (
+              {secondaryCta?.url && (
                 <Link
                   href={secondaryCta.url}
                   className="border border-outline-variant/40 bg-transparent text-primary px-10 py-4 rounded-lg font-body font-semibold hover:bg-surface-container-low transition-colors"

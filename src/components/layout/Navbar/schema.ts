@@ -27,6 +27,7 @@ export const navbar = defineType({
               title: 'URL',
               type: 'string',
               description: 'Use /about for internal pages, or a full URL (https://...) for external links.',
+              validation: (r) => r.required(),
             }),
           ],
           preview: {

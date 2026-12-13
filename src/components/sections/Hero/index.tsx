@@ -73,7 +73,7 @@ export function Hero({
           )}
           {(primaryCta || secondaryCta) && (
             <div className="flex flex-wrap gap-4">
-              {primaryCta && (
+              {primaryCta?.url && (
                 <Link
                   href={primaryCta.url}
                   className="bg-primary text-primary-foreground px-8 py-4 rounded-lg font-medium hover:opacity-90 transition-opacity font-body"
@@ -82,7 +82,7 @@ export function Hero({
                   {primaryCta.label}
                 </Link>
               )}
-              {secondaryCta && (
+              {secondaryCta?.url && (
                 <Link
                   href={secondaryCta.url}
                   className="border border-outline-variant/30 text-foreground px-8 py-4 rounded-lg font-medium hover:bg-surface-container-low transition-colors font-body"
