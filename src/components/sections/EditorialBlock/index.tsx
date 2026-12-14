@@ -16,7 +16,7 @@ export function EditorialBlock({
   pullQuote,
   image,
 }: EditorialBlockProps) {
-  const hasImage = !!(image?.image)
+  const hasImage = !!image?.image?.asset
 
   return (
     <section data-testid="editorial-block-section" className="py-12 md:py-24 bg-surface">
@@ -45,7 +45,7 @@ export function EditorialBlock({
               )}
             </div>
             <div className="relative aspect-[3/4] rounded-xl overflow-hidden">
-              {image?.image && (
+              {image?.image?.asset && (
                 <Image
                   src={urlFor(image.image).url()}
                   alt={image.alt ?? ''}

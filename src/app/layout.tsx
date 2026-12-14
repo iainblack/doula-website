@@ -36,7 +36,8 @@ export default async function RootLayout({
   children: React.ReactNode
 }) {
   const { isEnabled: isDraftMode } = await draftMode()
-  const theme = await sanityFetch<Record<string, string | null>>(siteThemeQuery)
+  // The default theme in globals.css applies if Sanity can't be reached
+  const theme = await sanityFetch<Record<string, string | null>>(siteThemeQuery).catch(() => null)
   const themeVars = buildThemeCss(theme)
 
   return (

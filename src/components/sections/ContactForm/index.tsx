@@ -19,7 +19,7 @@ export function ContactForm({ heading, buttonLabel, subjectOptions }: ContactFor
     setLoading(true)
     setError(null)
     const formData = new FormData(formRef.current)
-    const result = await submitContactForm(formData)
+    const result = await submitContactForm(formData).catch(() => ({ error: 'Something went wrong. Please try again.' }))
     setLoading(false)
     if ('error' in result) {
       setError(result.error)

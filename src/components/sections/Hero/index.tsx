@@ -36,7 +36,7 @@ export function Hero({
           </span>
         )}
         <h1 className="text-3xl sm:text-5xl md:text-7xl font-heading text-foreground mb-8 tracking-tight leading-[1.1]">
-          {headlineEmphasis
+          {headlineEmphasis && headline
             ? <HeadlineWithEmphasis headline={headline} emphasis={headlineEmphasis} />
             : headline}
         </h1>
@@ -48,7 +48,7 @@ export function Hero({
       </header>
     )
   }
-  const hasImages = image?.image || accentImage?.image
+  const hasImages = image?.image?.asset || accentImage?.image?.asset
 
   return (
     <section data-testid="hero-section" className="relative lg:min-h-[--hero-min-height-lg] flex items-center px-8 lg:px-24 pb-12 md:pb-24 overflow-hidden bg-surface">
@@ -62,7 +62,7 @@ export function Hero({
             </span>
           )}
           <h1 className="font-heading text-3xl sm:text-5xl lg:text-7xl text-foreground leading-tight font-light mb-8">
-            {headlineEmphasis
+            {headlineEmphasis && headline
               ? <HeadlineWithEmphasis headline={headline} emphasis={headlineEmphasis} />
               : headline}
           </h1>
@@ -98,7 +98,7 @@ export function Hero({
         {/* Right column — overlapping images */}
         {hasImages && (
           <div className="lg:col-span-6 relative pb-12 lg:pb-0">
-            {image?.image && (
+            {image?.image?.asset && (
               <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
                 <Image
                   src={urlFor(image.image).url()}
@@ -110,7 +110,7 @@ export function Hero({
                 />
               </div>
             )}
-            {accentImage?.image && (
+            {accentImage?.image?.asset && (
               <div className="absolute -bottom-12 -left-12 w-2/3 aspect-square rounded-xl overflow-hidden shadow-xl border-[--accent-image-border] border-surface hidden lg:block z-10">
                 <Image
                   src={urlFor(accentImage.image).url()}

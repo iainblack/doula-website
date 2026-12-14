@@ -103,7 +103,7 @@ export function ClassActions({
     formData.set('classLocation', classLocation)
     formData.set('attendeeLimit', String(attendeeLimit))
 
-    const result = await registerForClass(formData)
+    const result = await registerForClass(formData).catch(() => ({ error: 'Something went wrong. Please try again.' }))
     setLoading(false)
 
     if ('error' in result) {
@@ -129,7 +129,7 @@ export function ClassActions({
     setLoading(true)
     setError(null)
 
-    const result = await cancelRegistration(token)
+    const result = await cancelRegistration(token).catch(() => ({ error: 'Something went wrong. Please try again.' }))
     setLoading(false)
 
     if ('error' in result) {

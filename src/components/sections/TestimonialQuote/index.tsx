@@ -44,7 +44,7 @@ export function TestimonialQuote({ quote, attribution, image, hasPillBackground 
         >
           format_quote
         </span>
-        {image?.image && (
+        {image?.image?.asset && (
           <div className="relative w-24 h-24 rounded-full overflow-hidden mx-auto mb-8">
             <Image
               src={urlFor(image.image).url()}

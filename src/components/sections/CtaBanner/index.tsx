@@ -27,7 +27,7 @@ export function CtaBanner({
     <section data-testid="cta-banner-section" className="max-w-7xl mx-auto px-8 mb-16 md:mb-32">
       <div className="flex flex-col md:flex-row items-center gap-12 bg-surface-container-highest/50 p-1 rounded-2xl">
         {/* Image — 1/3 */}
-        {image?.image && (
+        {image?.image?.asset && (
           <div className="w-full md:w-1/3">
             <div className="aspect-square rounded-xl overflow-hidden">
               <Image
@@ -43,9 +43,9 @@ export function CtaBanner({
         )}
 
         {/* Text — 2/3 */}
-        <div className={`${image?.image ? 'w-full md:w-2/3' : 'w-full'} p-6 md:p-12`}>
+        <div className={`${image?.image?.asset ? 'w-full md:w-2/3' : 'w-full'} p-6 md:p-12`}>
           <h2 className="text-3xl md:text-4xl font-heading mb-6">
-            {headlineEmphasis
+            {headlineEmphasis && heading
               ? <HeadingWithEmphasis heading={heading} emphasis={headlineEmphasis} />
               : heading}
           </h2>

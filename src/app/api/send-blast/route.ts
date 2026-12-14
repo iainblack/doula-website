@@ -44,6 +44,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Blast not found' }, { status: 404 })
   }
 
+  if (!blast.subject || !blast.body) {
+    return NextResponse.json({ error: 'Add a subject and body before sending' }, { status: 400 })
+  }
+
   if (blast.status === 'sent') {
     return NextResponse.json({ error: 'This blast has already been sent' }, { status: 409 })
   }

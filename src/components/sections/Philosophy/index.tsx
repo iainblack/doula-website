@@ -1,7 +1,7 @@
 import type { Philosophy as PhilosophyType } from '@/types/sanity.generated'
 
 export function Philosophy({ heading, body, pullQuote }: PhilosophyType) {
-  const paragraphs = body.split(/\n\n+/).filter(Boolean)
+  const paragraphs = (body ?? '').split(/\n\n+/).filter(Boolean)
 
   return (
     <section data-testid="philosophy-section" className="bg-surface-container-low py-12 md:py-24">

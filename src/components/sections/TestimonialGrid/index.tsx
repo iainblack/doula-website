@@ -119,7 +119,7 @@ function TestimonialImageGrid({ imgs, className }: { imgs: ImgItem[]; className?
 
 // Layout 0: 5/12 text left + 7/12 image grid right
 function AsymmetricLayout({ item }: { item: TestimonialItem }) {
-  const imgs = (item.images ?? []).filter((img) => img.image).slice(0, 4)
+  const imgs = (item.images ?? []).filter((img) => img.image?.asset).slice(0, 4)
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       {/* Text */}
@@ -163,7 +163,7 @@ function AsymmetricLayout({ item }: { item: TestimonialItem }) {
 
 // Layout 1: Centered editorial card on bg-surface-container-low
 function EditorialCardLayout({ item }: { item: TestimonialItem }) {
-  const imgs = (item.images ?? []).filter((img) => img.image)
+  const imgs = (item.images ?? []).filter((img) => img.image?.asset)
   const paragraphs = item.body ? item.body.split(/\n\n+/).filter(Boolean) : []
 
   return (
@@ -181,7 +181,7 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
         )}
 
         {/* Avatar — only first image */}
-        {imgs[0]?.image && (
+        {imgs[0]?.image?.asset && (
           <div className="flex justify-center mb-6">
             <div className="w-24 h-24 rounded-full border-4 border-surface overflow-hidden shadow-md relative">
               <Image
@@ -230,7 +230,7 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
 
 // Layout 2: Left image grid + right text
 function GalleryGridLayout({ item }: { item: TestimonialItem }) {
-  const imgs = (item.images ?? []).filter((img) => img.image).slice(0, 4)
+  const imgs = (item.images ?? []).filter((img) => img.image?.asset).slice(0, 4)
   const paragraphs = item.body ? item.body.split(/\n\n+/).filter(Boolean) : []
 
   return (

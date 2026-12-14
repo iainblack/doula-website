@@ -157,7 +157,8 @@ export default async function ServicePackagePage({
 export async function generateStaticParams() {
   try {
     const slugs = await client.fetch(allServicePackageSlugsQuery)
-    return (slugs ?? []).map((slug: string) => ({ slug }))
+    // A package saved without a slug comes back as null and would fail the build
+    return (slugs ?? []).filter(Boolean).map((slug: string) => ({ slug }))
   } catch {
     return []
   }
@@ -180,7 +181,7 @@ export async function generateMetadata({
   return {
     title: pkg.seo?.title ?? pkg.title,
     description: pkg.seo?.description ?? pkg.tagline,
-    openGraph: pkg.heroImage?.image
+    openGraph: pkg.heroImage?.image?.asset
       ? { images: [{ url: urlFor(pkg.heroImage.image).width(1200).url() }] }
       : undefined,
   }

@@ -26,7 +26,7 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
             </span>
           )}
           <h1 className="text-3xl sm:text-5xl md:text-7xl font-heading text-foreground leading-tight mb-8">
-            {headlineEmphasis
+            {headlineEmphasis && headline
               ? <HeadlineWithEmphasis headline={headline} emphasis={headlineEmphasis} />
               : headline}
           </h1>
@@ -38,7 +38,7 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
         </div>
 
         {/* Right column — 5/12 portrait */}
-        {image?.image && (
+        {image?.image?.asset && (
           <div className="md:col-span-5 relative">
             <div className="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl relative">
               <Image

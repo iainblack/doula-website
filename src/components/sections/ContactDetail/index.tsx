@@ -87,7 +87,7 @@ export function ContactDetail({
         </div>
 
         {/* Right — image with pull quote overlay */}
-        {image?.image && (
+        {image?.image?.asset && (
           <div className="w-full md:w-7/12 relative group">
             <div className="aspect-[4/5] bg-surface-container-low overflow-hidden rounded-xl relative">
               <Image
