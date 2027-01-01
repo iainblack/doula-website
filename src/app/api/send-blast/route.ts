@@ -3,9 +3,9 @@ import { writeClient } from '@/lib/sanity/client'
 import { buildBlastEmail } from '@/lib/email/template'
 
 export async function POST(request: NextRequest) {
-  const { id } = await request.json()
+  const { id } = await request.json().catch(() => ({}))
 
-  if (!id) {
+  if (!id || typeof id !== 'string') {
     return NextResponse.json({ error: 'Missing blast document ID' }, { status: 400 })
   }
 
@@ -35,8 +35,10 @@ export async function POST(request: NextRequest) {
     previewText?: string
     body: string
     status: string
+    _rev: string
+    sendRequestedAt?: string
   } | null>(
-    `*[_type == "emailBlast" && _id == $id][0]{ _id, subject, previewText, body, status }`,
+    `*[_type == "emailBlast" && _id == $id][0]{ _id, _rev, subject, previewText, body, status, sendRequestedAt }`,
     { id }
   )
 
@@ -50,6 +52,24 @@ export async function POST(request: NextRequest) {
 
   if (blast.status === 'sent') {
     return NextResponse.json({ error: 'This blast has already been sent' }, { status: 409 })
+  }
+
+  // Only an editor signed in to Studio can write sendRequestedAt, so a fresh value means
+  // this send was requested from Studio and not by someone who just learned the document ID.
+  const requestedAt = blast.sendRequestedAt ? Date.parse(blast.sendRequestedAt) : NaN
+  const age = Date.now() - requestedAt
+  if (Number.isNaN(requestedAt) || age < -30_000 || age > 2 * 60_000) {
+    return NextResponse.json(
+      { error: 'Send requests must come from Studio. Use the Send Blast button.' },
+      { status: 403 }
+    )
+  }
+
+  // Use the request up: a replay or a double click fails here instead of sending twice
+  try {
+    await writeClient.patch(id).ifRevisionId(blast._rev).unset(['sendRequestedAt']).commit()
+  } catch {
+    return NextResponse.json({ error: 'This blast is already being sent' }, { status: 409 })
   }
 
   // Build HTML — paragraphs separated by blank lines, {{email}} replaced by Resend at send time

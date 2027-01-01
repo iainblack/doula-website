@@ -2,8 +2,8 @@ import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
 
-// Every page is static, so publishing any of these has to refresh the site
-const SITE_CONTENT_TYPES = [
+// Documents that feed the pages, layout or theme. Editing any of them must refresh the site.
+const SITE_WIDE_TYPES = [
   'navbar',
   'footer',
   'siteSettings',
@@ -43,7 +43,8 @@ export async function POST(req: NextRequest) {
     } else if (body._type === 'post') {
       revalidatePath(`/blog/${body.slug?.current}`)
       revalidatePath('/blog')
-    } else if (SITE_CONTENT_TYPES.includes(body._type)) {
+    } else if (SITE_WIDE_TYPES.includes(body._type)) {
+      // Small site: refresh every page rather than map each document to a path
       revalidatePath('/', 'layout')
     }
 
