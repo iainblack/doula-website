@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
 import type { ContactDetail as ContactDetailType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 type ContactDetailProps = Omit<ContactDetailType, '_type'>
 
@@ -9,19 +10,6 @@ function resolveHref(url: string): string {
   if (url.includes('@')) return `mailto:${url}`
   if (/^[\d\s+\-().]+$/.test(url)) return `tel:${url}`
   return url
-}
-
-function HeadingWithEmphasis({ heading, emphasis }: { heading: string; emphasis?: string }) {
-  if (!emphasis) return <>{heading}</>
-  const index = heading.indexOf(emphasis)
-  if (index === -1) return <>{heading}</>
-  return (
-    <>
-      {heading.slice(0, index)}
-      <i className="italic">{emphasis}</i>
-      {heading.slice(index + emphasis.length)}
-    </>
-  )
 }
 
 export function ContactDetail({
@@ -45,11 +33,11 @@ export function ContactDetail({
           )}
           {headline && (
             <h1 className="font-heading text-3xl sm:text-5xl md:text-7xl leading-tight text-foreground mb-8 font-light">
-              <HeadingWithEmphasis heading={headline} emphasis={headlineEmphasis} />
+              <RichText value={headline} emphasis={headlineEmphasis} />
             </h1>
           )}
           {body && (
-            <p className="font-body text-lg text-muted leading-relaxed mb-12 max-w-md">{body}</p>
+            <p className="font-body text-lg text-muted leading-relaxed mb-12 max-w-md whitespace-pre-line"><RichText value={body} /></p>
           )}
           {contactMethods && contactMethods.length > 0 && (
             <div className="space-y-10">
@@ -101,7 +89,7 @@ export function ContactDetail({
             {pullQuote && (
               <div className="absolute -bottom-8 -left-8 md:-bottom-12 md:-left-12 p-8 md:p-12 bg-primary text-primary-foreground max-w-xs rounded-lg hidden lg:block">
                 <p className="font-heading text-xl italic font-light leading-relaxed">
-                  &ldquo;{pullQuote}&rdquo;
+                  &ldquo;<RichText value={pullQuote} />&rdquo;
                 </p>
               </div>
             )}

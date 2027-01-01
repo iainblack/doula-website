@@ -1,12 +1,13 @@
 import type { Certifications as CertificationsType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 export function Certifications({ heading, subheading, items }: CertificationsType) {
   return (
     <section data-testid="certifications-section" className="py-12 md:py-24 bg-surface overflow-hidden">
       <div className="max-w-7xl mx-auto px-8 mb-12">
-        <h2 className="text-3xl font-heading text-primary">{heading}</h2>
+        <h2 className="text-3xl font-heading text-primary"><RichText value={heading} /></h2>
         {subheading && (
-          <p className="text-muted font-body mt-2">{subheading}</p>
+          <p className="text-muted font-body mt-2"><RichText value={subheading} /></p>
         )}
       </div>
       <div className="relative">
@@ -24,10 +25,10 @@ export function Certifications({ heading, subheading, items }: CertificationsTyp
                   {cert.icon}
                 </span>
               )}
-              <h3 className="font-heading text-xl mb-2">{cert.title}</h3>
+              <h3 className="font-heading text-xl mb-2"><RichText value={cert.title} /></h3>
               {cert.description && (
-                <p className="text-sm text-muted font-body mb-6 flex-grow leading-relaxed">
-                  {cert.description}
+                <p className="text-sm text-muted font-body mb-6 flex-grow leading-relaxed whitespace-pre-line">
+                  <RichText value={cert.description} />
                 </p>
               )}
               {(() => {

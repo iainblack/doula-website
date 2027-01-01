@@ -1,14 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor } from '@/lib/sanity/client'
+import { RichText } from '@/components/ui/RichText'
+import type { RichValue } from '@/lib/richText'
 
 type PackageData = {
   _id: string
   title: string
   slug?: { current?: string }
   icon?: string
-  summary?: string
-  pullQuote?: string
+  summary?: RichValue
+  pullQuote?: RichValue
   features?: string[]
   pricingLabel?: string
   pricing?: string
@@ -41,7 +43,7 @@ function FeaturedCard({ pkg }: { pkg: PackageData }) {
           <h2 className="text-3xl font-heading text-primary">{pkg.title}</h2>
         </div>
         {pkg.summary && (
-          <p className="text-muted leading-relaxed">{pkg.summary}</p>
+          <p className="text-muted leading-relaxed whitespace-pre-line"><RichText value={pkg.summary} /></p>
         )}
         {pkg.features && pkg.features.length > 0 && (
           <ul className="space-y-3 font-body text-sm text-muted">
@@ -96,13 +98,13 @@ function CompactCard({ pkg }: { pkg: PackageData }) {
           <h2 className="text-2xl font-heading text-primary">{pkg.title}</h2>
         </div>
         {pkg.summary && (
-          <p className="text-muted text-sm leading-relaxed">{pkg.summary}</p>
+          <p className="text-muted text-sm leading-relaxed whitespace-pre-line"><RichText value={pkg.summary} /></p>
         )}
         {pkg.pullQuote && (
           <div className="space-y-3 pt-4">
             <div className="bg-surface-container-lowest p-4 rounded-lg flex items-start gap-3">
               <span className="material-symbols-outlined text-primary">nest_eco_leaf</span>
-              <span className="text-xs font-body text-muted italic leading-snug">{pkg.pullQuote}</span>
+              <span className="text-xs font-body text-muted italic leading-snug"><RichText value={pkg.pullQuote} /></span>
             </div>
           </div>
         )}
@@ -132,7 +134,7 @@ function HighlightedCard({ pkg }: { pkg: PackageData }) {
       <div className="space-y-6 relative z-10">
         <h2 className="text-3xl font-heading">{pkg.title}</h2>
         {pkg.summary && (
-          <p className="leading-relaxed opacity-90 text-primary-foreground/90">{pkg.summary}</p>
+          <p className="leading-relaxed opacity-90 text-primary-foreground/90 whitespace-pre-line"><RichText value={pkg.summary} colors={false} /></p>
         )}
         {pkg.features && pkg.features.length > 0 && (
           <ul className="space-y-2 text-sm">
@@ -161,7 +163,7 @@ function MediaCard({ pkg }: { pkg: PackageData }) {
       <div className="flex-1 space-y-4">
         <h2 className="text-2xl font-heading text-primary">{pkg.title}</h2>
         {pkg.summary && (
-          <p className="text-muted text-sm">{pkg.summary}</p>
+          <p className="text-muted text-sm whitespace-pre-line"><RichText value={pkg.summary} /></p>
         )}
         {pkg.sessions && pkg.sessions.length > 0 && (
           <div className="grid grid-cols-2 gap-4 pt-4">

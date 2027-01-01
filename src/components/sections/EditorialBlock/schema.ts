@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const editorialBlock = defineType({
   name: 'editorialBlock',
@@ -8,15 +10,14 @@ export const editorialBlock = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
-      validation: r => r.required().max(120),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength(120)),
     }),
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'text',
-      rows: 4,
-      validation: r => r.required(),
+      type: 'richText',
+      validation: r => r.required().custom(textLength()),
     }),
     defineField({
       name: 'highlightText',
@@ -27,8 +28,7 @@ export const editorialBlock = defineType({
     defineField({
       name: 'pullQuote',
       title: 'Pull Quote',
-      type: 'text',
-      rows: 2,
+      type: 'richText',
       description: 'Optional. A highlighted quote displayed prominently alongside the body text.',
     }),
     defineField({
@@ -40,6 +40,6 @@ export const editorialBlock = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Editorial Block', subtitle: 'Editorial Block Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Editorial Block', subtitle: 'Editorial Block Section' }),
   },
 })

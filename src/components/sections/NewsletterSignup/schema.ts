@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const newsletterSignup = defineType({
   name: 'newsletterSignup',
@@ -8,14 +10,13 @@ export const newsletterSignup = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
-      validation: r => r.required(),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength()),
     }),
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'text',
-      rows: 2,
+      type: 'richText',
       description: 'Optional. A short line of supporting text beneath the heading.',
     }),
     defineField({
@@ -27,6 +28,6 @@ export const newsletterSignup = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Newsletter Signup', subtitle: 'Newsletter Signup Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Newsletter Signup', subtitle: 'Newsletter Signup Section' }),
   },
 })

@@ -1,11 +1,13 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const contactForm = defineType({
   name: 'contactForm',
   title: 'Contact Form',
   type: 'object',
   fields: [
-    defineField({ name: 'heading', title: 'Heading', type: 'string', validation: r => r.required() }),
+    defineField({ name: 'heading', title: 'Heading', type: 'richHeading', validation: r => r.required().custom(textLength()) }),
     defineField({
       name: 'buttonLabel',
       title: 'Submit Button Label',
@@ -34,6 +36,6 @@ export const contactForm = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Contact Form', subtitle: 'Contact Form Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Contact Form', subtitle: 'Contact Form Section' }),
   },
 })

@@ -3,6 +3,8 @@ import Image from 'next/image'
 import { client, urlFor } from '@/lib/sanity/client'
 import { servicePackageBySlugQuery, allServicePackageSlugsQuery } from '@/lib/sanity/queries'
 import { PortableText } from '@/components/ui/PortableText'
+import { RichText } from '@/components/ui/RichText'
+import { toPlainText } from '@/lib/richText'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -42,7 +44,7 @@ export default async function ServicePackagePage({
               {pkg.title}
             </h1>
             {pkg.tagline && (
-              <p className="text-xl text-muted leading-relaxed font-body mb-8">{pkg.tagline}</p>
+              <p className="text-xl text-muted leading-relaxed font-body mb-8"><RichText value={pkg.tagline} /></p>
             )}
             {pkg.pricing && (
               <div className="inline-flex items-baseline gap-2 bg-surface-container-lowest px-6 py-3 rounded-full border border-outline-variant/20">
@@ -180,7 +182,7 @@ export async function generateMetadata({
 
   return {
     title: pkg.seo?.title ?? pkg.title,
-    description: pkg.seo?.description ?? pkg.tagline,
+    description: pkg.seo?.description ?? (toPlainText(pkg.tagline) || undefined),
     openGraph: pkg.heroImage?.image?.asset
       ? { images: [{ url: urlFor(pkg.heroImage.image).width(1200).url() }] }
       : undefined,

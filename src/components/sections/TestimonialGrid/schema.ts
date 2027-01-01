@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const testimonialGrid = defineType({
   name: 'testimonialGrid',
@@ -20,13 +22,12 @@ export const testimonialGrid = defineType({
               description: 'Optional. Small label shown above the quote.',
             }),
             defineField({ name: 'rating', title: 'Rating (stars)', type: 'number', initialValue: 5 }),
-            defineField({ name: 'quote', title: 'Pull Quote', type: 'string', validation: r => r.required() }),
+            defineField({ name: 'quote', title: 'Pull Quote', type: 'richText', validation: r => r.required().custom(textLength()) }),
             defineField({
               name: 'body',
               title: 'Full Review',
-              type: 'text',
-              rows: 6,
-              description: 'Optional. Full testimonial text. Separate paragraphs with a blank line.',
+              type: 'richText',
+              description: 'Optional. Full testimonial text.',
             }),
             defineField({
               name: 'attribution',
@@ -65,7 +66,7 @@ export const testimonialGrid = defineType({
           ],
           preview: {
             select: { title: 'attribution', subtitle: 'quote' },
-            prepare: ({ title, subtitle }) => ({ title: title || 'Testimonial', subtitle }),
+            prepare: ({ title, subtitle }) => ({ title: title || 'Testimonial', subtitle: toPlainText(subtitle) }),
           },
         },
       ],

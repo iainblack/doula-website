@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const testimonialQuote = defineType({
   name: 'testimonialQuote',
@@ -8,9 +10,8 @@ export const testimonialQuote = defineType({
     defineField({
       name: 'quote',
       title: 'Quote',
-      type: 'text',
-      rows: 4,
-      validation: r => r.required(),
+      type: 'richText',
+      validation: r => r.required().custom(textLength()),
     }),
     defineField({
       name: 'attribution',
@@ -36,7 +37,7 @@ export const testimonialQuote = defineType({
     select: { title: 'attribution', subtitle: 'quote' },
     prepare: ({ title, subtitle }) => ({
       title: title || 'Testimonial Quote',
-      subtitle: subtitle ? `"${subtitle.slice(0, 60)}…"` : 'Testimonial Quote Section',
+      subtitle: toPlainText(subtitle) ? `"${toPlainText(subtitle).slice(0, 60)}…"` : 'Testimonial Quote Section',
     }),
   },
 })

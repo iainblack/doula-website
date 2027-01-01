@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 import { subscribeNewsletter } from '@/actions/newsletter'
 import type { NewsletterSignup as NewsletterSignupType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 type NewsletterSignupProps = Omit<NewsletterSignupType, '_type'>
 
@@ -33,10 +34,10 @@ export function NewsletterSignup({ heading, body, buttonLabel }: NewsletterSignu
     <section data-testid="newsletter-signup-section" className="mt-16 md:mt-32 bg-surface-container-low py-16 md:py-24">
       <div className="max-w-3xl mx-auto px-8 text-center">
         {heading && (
-          <h2 className="font-heading text-3xl md:text-4xl mb-6">{heading}</h2>
+          <h2 className="font-heading text-3xl md:text-4xl mb-6"><RichText value={heading} /></h2>
         )}
         {body && (
-          <p className="text-muted mb-10">{body}</p>
+          <p className="text-muted mb-10 whitespace-pre-line"><RichText value={body} /></p>
         )}
         {submitted ? (
           <p className="text-primary font-body font-semibold">Thank you for subscribing!</p>

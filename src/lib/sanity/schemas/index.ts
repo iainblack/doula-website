@@ -3,6 +3,7 @@ import { cta } from './objects/cta'
 import { seo } from './objects/seo'
 import { imageWithAlt } from './objects/imageWithAlt'
 import { portableTextBlock } from './objects/portableTextBlock'
+import { richText, richHeading } from './objects/richText'
 
 // Page documents — one per screen
 import { homePage } from './documents/homePage'
@@ -49,6 +50,8 @@ export const schemaTypes = [
   seo,
   imageWithAlt,
   portableTextBlock,
+  richText,
+  richHeading,
   // Section objects
   hero,
   editorialBlock,

@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const ctaBanner = defineType({
   name: 'ctaBanner',
@@ -14,20 +16,21 @@ export const ctaBanner = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
-      validation: r => r.required().max(100),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength(100)),
     }),
     defineField({
+      // Replaced by the italic button on the heading. Hidden, and only read for
+      // headings that scripts/convert-rich-text.mjs has not converted yet.
       name: 'headlineEmphasis',
-      title: 'Heading Italic Phrase',
+      title: 'Headline Italic Phrase',
       type: 'string',
-      description: 'Optional. A word or phrase within the heading to render in italic with primary colour.',
+      hidden: true,
     }),
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'text',
-      rows: 3,
+      type: 'richText',
       description: 'Optional. Supporting paragraph shown beneath the heading.',
     }),
     defineField({
@@ -45,6 +48,6 @@ export const ctaBanner = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Call to Action Banner', subtitle: 'Call to Action Banner Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Call to Action Banner', subtitle: 'Call to Action Banner Section' }),
   },
 })

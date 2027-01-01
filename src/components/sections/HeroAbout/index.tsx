@@ -1,18 +1,7 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
 import type { HeroAbout as HeroAboutType } from '@/types/sanity.generated'
-
-function HeadlineWithEmphasis({ headline, emphasis }: { headline: string; emphasis: string }) {
-  const index = headline.indexOf(emphasis)
-  if (index === -1) return <>{headline}</>
-  return (
-    <>
-      {headline.slice(0, index)}
-      <span className="italic">{emphasis}</span>
-      {headline.slice(index + emphasis.length)}
-    </>
-  )
-}
+import { RichText } from '@/components/ui/RichText'
 
 export function HeroAbout({ overline, headline, headlineEmphasis, body, image }: HeroAboutType) {
   return (
@@ -26,13 +15,11 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
             </span>
           )}
           <h1 className="text-3xl sm:text-5xl md:text-7xl font-heading text-foreground leading-tight mb-8">
-            {headlineEmphasis && headline
-              ? <HeadlineWithEmphasis headline={headline} emphasis={headlineEmphasis} />
-              : headline}
+            <RichText value={headline} emphasis={headlineEmphasis} />
           </h1>
           {body && (
-            <p className="text-base md:text-xl text-muted leading-relaxed max-w-xl font-body">
-              {body}
+            <p className="text-base md:text-xl text-muted leading-relaxed max-w-xl font-body whitespace-pre-line">
+              <RichText value={body} />
             </p>
           )}
         </div>

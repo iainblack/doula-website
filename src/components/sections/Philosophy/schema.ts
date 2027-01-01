@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const philosophy = defineType({
   name: 'philosophy',
@@ -8,27 +10,24 @@ export const philosophy = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
-      validation: r => r.required().max(80),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength(80)),
     }),
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'text',
-      rows: 8,
-      description: 'Separate paragraphs with a blank line between them.',
-      validation: r => r.required(),
+      type: 'richText',
+      validation: r => r.required().custom(textLength()),
     }),
     defineField({
       name: 'pullQuote',
       title: 'Pull Quote',
-      type: 'text',
-      rows: 3,
+      type: 'richText',
       description: 'Optional. A highlighted quote shown with a left border accent below the body text.',
     }),
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Philosophy', subtitle: 'Philosophy & Experience Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Philosophy', subtitle: 'Philosophy & Experience Section' }),
   },
 })

@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { submitContactForm } from '@/actions/contact'
 import type { ContactForm as ContactFormType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 type ContactFormProps = Omit<ContactFormType, '_type'>
 
@@ -34,7 +35,7 @@ export function ContactForm({ heading, buttonLabel, subjectOptions }: ContactFor
       <div className="max-w-4xl mx-auto px-8">
         <div className="text-center mb-16">
           {heading && (
-            <h2 className="font-heading text-3xl text-foreground mb-4">{heading}</h2>
+            <h2 className="font-heading text-3xl text-foreground mb-4"><RichText value={heading} /></h2>
           )}
           <div className="h-px w-12 bg-outline-variant mx-auto opacity-40" />
         </div>

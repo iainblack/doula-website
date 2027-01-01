@@ -1,5 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { MaterialIconPicker } from '../../../sanity/components/MaterialIconPicker'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const contactDetail = defineType({
   name: 'contactDetail',
@@ -12,18 +14,19 @@ export const contactDetail = defineType({
       type: 'string',
       description: 'Optional. Small label above the headline (e.g. "Let\'s Connect")',
     }),
-    defineField({ name: 'headline', title: 'Headline', type: 'string', validation: r => r.required() }),
+    defineField({ name: 'headline', title: 'Headline', type: 'richHeading', validation: r => r.required().custom(textLength()) }),
     defineField({
+      // Replaced by the italic button on the heading. Hidden, and only read for
+      // headings that scripts/convert-rich-text.mjs has not converted yet.
       name: 'headlineEmphasis',
       title: 'Headline Italic Phrase',
       type: 'string',
-      description: 'Optional. A word or phrase within the headline to render in italic.',
+      hidden: true,
     }),
     defineField({
       name: 'body',
       title: 'Body Text',
-      type: 'text',
-      rows: 3,
+      type: 'richText',
       description: 'Optional. Supporting paragraph shown beneath the headline.',
     }),
     defineField({
@@ -67,12 +70,12 @@ export const contactDetail = defineType({
     defineField({
       name: 'pullQuote',
       title: 'Pull Quote',
-      type: 'string',
+      type: 'richText',
       description: 'Optional. Short quote shown in a coloured box overlapping the image (desktop only).',
     }),
   ],
   preview: {
     select: { title: 'headline' },
-    prepare: ({ title }) => ({ title: title || 'Contact Detail', subtitle: 'Contact Detail Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Contact Detail', subtitle: 'Contact Detail Section' }),
   },
 })

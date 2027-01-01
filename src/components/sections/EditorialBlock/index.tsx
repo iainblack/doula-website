@@ -1,11 +1,13 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
+import { RichText } from '@/components/ui/RichText'
+import type { RichValue } from '@/lib/richText'
 
 interface EditorialBlockProps {
-  heading: string
-  body: string
+  heading: RichValue
+  body: RichValue
   highlightText?: string
-  pullQuote?: string
+  pullQuote?: RichValue
   image?: { image: any; alt: string }
 }
 
@@ -31,15 +33,15 @@ export function EditorialBlock({
                 </p>
               )}
               <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-8 leading-tight">
-                {heading}
+                <RichText value={heading} />
               </h2>
-              <p className="font-body text-on-surface-variant leading-relaxed text-lg text-muted">
-                {body}
+              <p className="font-body text-on-surface-variant leading-relaxed text-lg text-muted whitespace-pre-line">
+                <RichText value={body} />
               </p>
               {pullQuote && (
                 <blockquote className="mt-8 pl-6 border-l-2 border-primary">
-                  <p className="font-heading text-xl text-foreground italic leading-snug">
-                    &ldquo;{pullQuote}&rdquo;
+                  <p className="font-heading text-xl text-foreground italic leading-snug whitespace-pre-line">
+                    &ldquo;<RichText value={pullQuote} />&rdquo;
                   </p>
                 </blockquote>
               )}
@@ -65,14 +67,14 @@ export function EditorialBlock({
               </p>
             )}
             <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-8">
-              {heading}
+              <RichText value={heading} />
             </h2>
-            <p className="font-body text-muted leading-relaxed text-lg">
-              {body}
+            <p className="font-body text-muted leading-relaxed text-lg whitespace-pre-line">
+              <RichText value={body} />
             </p>
             {pullQuote && (
-              <blockquote className="mt-8 italic font-heading text-xl text-foreground">
-                &ldquo;{pullQuote}&rdquo;
+              <blockquote className="mt-8 italic font-heading text-xl text-foreground whitespace-pre-line">
+                &ldquo;<RichText value={pullQuote} />&rdquo;
               </blockquote>
             )}
           </div>

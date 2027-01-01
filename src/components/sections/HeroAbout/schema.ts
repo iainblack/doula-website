@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const heroAbout = defineType({
   name: 'heroAbout',
@@ -14,21 +16,22 @@ export const heroAbout = defineType({
     defineField({
       name: 'headline',
       title: 'Headline',
-      type: 'string',
-      validation: r => r.required().max(120),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength(120)),
     }),
     defineField({
+      // Replaced by the italic button on the heading. Hidden, and only read for
+      // headings that scripts/convert-rich-text.mjs has not converted yet.
       name: 'headlineEmphasis',
       title: 'Headline Italic Phrase',
       type: 'string',
-      description: 'Optional. A word or phrase within the headline to render in italic.',
+      hidden: true,
     }),
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'text',
-      rows: 3,
-      validation: (r) => r.required(),
+      type: 'richText',
+      validation: (r) => r.required().custom(textLength()),
     }),
     defineField({
       name: 'image',
@@ -39,6 +42,6 @@ export const heroAbout = defineType({
   ],
   preview: {
     select: { title: 'headline' },
-    prepare: ({ title }) => ({ title: title || 'Hero (About)', subtitle: 'Hero Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Hero (About)', subtitle: 'Hero Section' }),
   },
 })

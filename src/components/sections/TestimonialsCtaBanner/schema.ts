@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const testimonialsCtaBanner = defineType({
   name: 'testimonialsCtaBanner',
@@ -8,14 +10,13 @@ export const testimonialsCtaBanner = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
-      validation: r => r.required(),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength()),
     }),
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'text',
-      rows: 2,
+      type: 'richText',
       description: 'Optional. Supporting paragraph shown beneath the heading.',
     }),
     defineField({
@@ -33,6 +34,6 @@ export const testimonialsCtaBanner = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Call to Action Banner', subtitle: 'Call to Action Banner Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Call to Action Banner', subtitle: 'Call to Action Banner Section' }),
   },
 })
