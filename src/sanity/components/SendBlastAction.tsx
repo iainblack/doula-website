@@ -1,9 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import type { DocumentActionComponent } from 'sanity'
+import { useClient, type DocumentActionComponent } from 'sanity'
 
 export const SendBlastAction: DocumentActionComponent = ({ id, published }) => {
+  const client = useClient({ apiVersion: '2025-01-01' })
   const [isLoading, setIsLoading] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
 
@@ -25,6 +26,8 @@ export const SendBlastAction: DocumentActionComponent = ({ id, published }) => {
       setIsLoading(true)
       setMessage(null)
       try {
+        // Proves the request comes from a logged-in editor: only they can write to this doc
+        await client.patch(id).set({ sendRequestedAt: new Date().toISOString() }).commit()
         const res = await fetch('/api/send-blast', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -37,7 +40,7 @@ export const SendBlastAction: DocumentActionComponent = ({ id, published }) => {
           window.alert('Blast sent successfully!')
         }
       } catch {
-        window.alert('Network error. Please try again.')
+        window.alert('Could not send. Check your connection and that you are signed in to Studio, then try again.')
       } finally {
         setIsLoading(false)
         setMessage(null)
