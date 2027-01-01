@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import type { FeatureGrid as FeatureGridType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 export function FeatureGrid({ overline, heading, features }: FeatureGridType) {
   return (
@@ -14,7 +15,7 @@ export function FeatureGrid({ overline, heading, features }: FeatureGridType) {
             </span>
           )}
           <h2 className="font-heading text-3xl md:text-4xl text-foreground">
-            {heading}
+            <RichText value={heading} />
           </h2>
         </div>
 
@@ -34,11 +35,11 @@ export function FeatureGrid({ overline, heading, features }: FeatureGridType) {
                   </span>
                 )}
                 <h3 className="font-heading text-2xl text-foreground mb-4">
-                  {feature.title}
+                  <RichText value={feature.title} />
                 </h3>
                 {feature.description && (
                   <p className="font-body text-muted mb-8 leading-relaxed whitespace-pre-line">
-                    {feature.description}
+                    <RichText value={feature.description} />
                   </p>
                 )}
                 {feature.linkLabel && feature.linkUrl && (

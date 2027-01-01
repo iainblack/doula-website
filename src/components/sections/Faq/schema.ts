@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const faq = defineType({
   name: 'faq',
@@ -8,7 +10,7 @@ export const faq = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
+      type: 'richHeading',
       description: 'Optional. Section heading shown above the questions.',
     }),
     defineField({
@@ -19,12 +21,12 @@ export const faq = defineType({
         {
           type: 'object',
           fields: [
-            defineField({ name: 'question', title: 'Question', type: 'string', validation: r => r.required() }),
-            defineField({ name: 'answer', title: 'Answer', type: 'text', rows: 4, validation: r => r.required() }),
+            defineField({ name: 'question', title: 'Question', type: 'richHeading', validation: r => r.required().custom(textLength()) }),
+            defineField({ name: 'answer', title: 'Answer', type: 'richText', validation: r => r.required().custom(textLength()) }),
           ],
           preview: {
             select: { title: 'question' },
-            prepare: ({ title }) => ({ title: title || 'Question', subtitle: 'FAQ Item' }),
+            prepare: ({ title }) => ({ title: toPlainText(title) || 'Question', subtitle: 'FAQ Item' }),
           },
         },
       ],
@@ -32,6 +34,6 @@ export const faq = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'FAQ', subtitle: 'FAQ Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'FAQ', subtitle: 'FAQ Section' }),
   },
 })

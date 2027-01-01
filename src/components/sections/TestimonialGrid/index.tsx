@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
 import type { TestimonialGrid as TestimonialGridType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
+import { toParagraphs, type RichValue } from '@/lib/richText'
 
 type TestimonialItem = NonNullable<TestimonialGridType['testimonials']>[number]
 type TestimonialGridProps = Omit<TestimonialGridType, '_type'>
@@ -22,12 +24,12 @@ function StarRating({ count = 5 }: { count?: number }) {
   )
 }
 
-function BodyParagraphs({ body, className }: { body: string; className?: string }) {
-  const paragraphs = body.split(/\n\n+/).filter(Boolean)
+function BodyParagraphs({ body, className }: { body: RichValue; className?: string }) {
+  const paragraphs = toParagraphs(body)
   return (
     <div className={`space-y-4 ${className ?? ''}`}>
       {paragraphs.map((p, i) => (
-        <p key={i} className="whitespace-pre-line">{p}</p>
+        <p key={i} className="whitespace-pre-line"><RichText value={p} /></p>
       ))}
     </div>
   )
@@ -131,7 +133,7 @@ function AsymmetricLayout({ item }: { item: TestimonialItem }) {
         )}
         {(item.rating ?? 5) > 0 && <StarRating count={item.rating ?? 5} />}
         <h2 className="font-heading text-3xl italic text-foreground leading-snug">
-          &ldquo;{item.quote}&rdquo;
+          &ldquo;<RichText value={item.quote} />&rdquo;
         </h2>
         {item.body && (
           <BodyParagraphs
@@ -164,7 +166,7 @@ function AsymmetricLayout({ item }: { item: TestimonialItem }) {
 // Layout 1: Centered editorial card on bg-surface-container-low
 function EditorialCardLayout({ item }: { item: TestimonialItem }) {
   const imgs = (item.images ?? []).filter((img) => img.image?.asset)
-  const paragraphs = item.body ? item.body.split(/\n\n+/).filter(Boolean) : []
+  const paragraphs = toParagraphs(item.body)
 
   return (
     <section className="max-w-4xl mx-auto py-12 px-6 md:py-20 md:px-12 bg-surface-container-low rounded-card relative overflow-hidden">
@@ -202,13 +204,13 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
         )}
 
         <h2 className="font-heading text-2xl md:text-4xl italic text-foreground leading-tight px-4">
-          &ldquo;{item.quote}&rdquo;
+          &ldquo;<RichText value={item.quote} />&rdquo;
         </h2>
 
         {paragraphs.length > 0 && (
           <div className="font-body text-muted text-lg leading-relaxed max-w-2xl mx-auto space-y-6">
             {paragraphs.map((p, i) => (
-              <p key={i} className="whitespace-pre-line">{p}</p>
+              <p key={i} className="whitespace-pre-line"><RichText value={p} /></p>
             ))}
           </div>
         )}
@@ -231,7 +233,7 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
 // Layout 2: Left image grid + right text
 function GalleryGridLayout({ item }: { item: TestimonialItem }) {
   const imgs = (item.images ?? []).filter((img) => img.image?.asset).slice(0, 4)
-  const paragraphs = item.body ? item.body.split(/\n\n+/).filter(Boolean) : []
+  const paragraphs = toParagraphs(item.body)
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
@@ -248,12 +250,12 @@ function GalleryGridLayout({ item }: { item: TestimonialItem }) {
           </span>
         )}
         {(item.rating ?? 5) > 0 && <StarRating count={item.rating ?? 5} />}
-        <h2 className="font-heading text-2xl md:text-4xl text-foreground leading-tight">{item.quote}</h2>
+        <h2 className="font-heading text-2xl md:text-4xl text-foreground leading-tight"><RichText value={item.quote} /></h2>
 
         {paragraphs.length > 0 && (
           <div className="text-muted text-lg leading-relaxed font-body space-y-4">
             {paragraphs.map((p, i) => (
-              <p key={i} className="whitespace-pre-line">{p}</p>
+              <p key={i} className="whitespace-pre-line"><RichText value={p} /></p>
             ))}
           </div>
         )}

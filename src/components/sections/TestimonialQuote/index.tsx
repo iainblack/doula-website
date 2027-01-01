@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
 import type { TestimonialQuote as TestimonialQuoteType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 export function TestimonialQuote({ quote, attribution, image, hasPillBackground }: TestimonialQuoteType) {
   if (hasPillBackground) {
@@ -23,7 +24,7 @@ export function TestimonialQuote({ quote, attribution, image, hasPillBackground 
             format_quote
           </span>
           <blockquote className="text-2xl md:text-3xl font-heading italic text-on-primary-container leading-snug mb-8 relative z-10 whitespace-pre-line">
-            &ldquo;{quote}&rdquo;
+            &ldquo;<RichText value={quote} />&rdquo;
           </blockquote>
           {attribution && (
             <cite className="font-body not-italic font-semibold text-primary uppercase tracking-widest text-sm relative z-10">
@@ -56,7 +57,7 @@ export function TestimonialQuote({ quote, attribution, image, hasPillBackground 
           </div>
         )}
         <p className="font-heading text-3xl lg:text-4xl italic text-foreground leading-snug mb-10 whitespace-pre-line">
-          &ldquo;{quote}&rdquo;
+          &ldquo;<RichText value={quote} />&rdquo;
         </p>
         {attribution && (
           <cite className="font-body not-italic font-medium text-outline tracking-widest uppercase text-sm">

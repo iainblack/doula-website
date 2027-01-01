@@ -4,6 +4,7 @@ import {
 } from '@portabletext/react'
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
+import { colorMarks } from './RichText'
 
 const components: PortableTextComponents = {
   block: {
@@ -26,6 +27,7 @@ const components: PortableTextComponents = {
     ),
   },
   marks: {
+    ...colorMarks,
     link: ({ children, value }) => {
       const isExternal = value?.href?.startsWith('http')
       return (

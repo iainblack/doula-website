@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { TestimonialsCtaBanner as TestimonialsCtaBannerType } from '@/types/sanity.generated'
+import { RichText } from '@/components/ui/RichText'
 
 type TestimonialsCtaBannerProps = Omit<TestimonialsCtaBannerType, '_type'>
 
@@ -15,11 +16,11 @@ export function TestimonialsCtaBanner({
     <section data-testid="testimonials-cta-banner-section" className="mt-24 md:mt-48 mb-16 md:mb-24 max-w-screen-xl mx-auto px-8">
       <div className="bg-primary-container/20 py-16 px-6 md:py-24 md:px-12 rounded-section text-center border border-primary/10">
         <h2 className="font-heading text-4xl md:text-5xl text-primary mb-8 leading-tight">
-          {heading}
+          <RichText value={heading} />
         </h2>
         {body && (
           <p className="text-on-primary-container text-lg max-w-xl mx-auto mb-12 font-body leading-relaxed whitespace-pre-line">
-            {body}
+            <RichText value={body} />
           </p>
         )}
         {(primaryCta || secondaryCta) && (

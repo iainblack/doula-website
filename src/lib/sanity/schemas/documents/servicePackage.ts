@@ -1,5 +1,6 @@
 import { defineType, defineField } from 'sanity'
 import { MaterialIconPicker } from '../../../../sanity/components/MaterialIconPicker'
+import { textLength } from '../objects/richText'
 
 export const servicePackage = defineType({
   name: 'servicePackage',
@@ -54,23 +55,22 @@ export const servicePackage = defineType({
     defineField({
       name: 'tagline',
       title: 'Tagline',
-      type: 'string',
+      type: 'richHeading',
       group: 'content',
       description: 'Optional. Short descriptor shown below the title on the detail page.',
     }),
     defineField({
       name: 'summary',
       title: 'Summary',
-      type: 'text',
+      type: 'richText',
       group: 'content',
-      rows: 3,
       description: 'Short description shown on the services page card.',
-      validation: (r) => r.required(),
+      validation: (r) => r.required().custom(textLength()),
     }),
     defineField({
       name: 'pullQuote',
       title: 'Pull Quote',
-      type: 'string',
+      type: 'richText',
       group: 'content',
       description: 'Optional. Short italic quote shown in the compact card variant.',
     }),

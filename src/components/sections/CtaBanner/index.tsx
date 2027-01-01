@@ -2,18 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor } from '@/lib/sanity/client'
 import type { CtaBanner as CtaBannerType } from '@/types/sanity.generated'
-
-function HeadingWithEmphasis({ heading, emphasis }: { heading: string; emphasis: string }) {
-  const index = heading.indexOf(emphasis)
-  if (index === -1) return <>{heading}</>
-  return (
-    <>
-      {heading.slice(0, index)}
-      <span className="italic text-primary">{emphasis}</span>
-      {heading.slice(index + emphasis.length)}
-    </>
-  )
-}
+import { RichText } from '@/components/ui/RichText'
 
 export function CtaBanner({
   image,
@@ -45,12 +34,10 @@ export function CtaBanner({
         {/* Text — 2/3 */}
         <div className={`${image?.image?.asset ? 'w-full md:w-2/3' : 'w-full'} p-6 md:p-12`}>
           <h2 className="text-3xl md:text-4xl font-heading mb-6">
-            {headlineEmphasis && heading
-              ? <HeadingWithEmphasis heading={heading} emphasis={headlineEmphasis} />
-              : heading}
+            <RichText value={heading} emphasis={headlineEmphasis} emphasisClassName="italic text-primary" />
           </h2>
           {body && (
-            <p className="text-muted mb-10 text-lg font-body leading-relaxed whitespace-pre-line">{body}</p>
+            <p className="text-muted mb-10 text-lg font-body leading-relaxed whitespace-pre-line"><RichText value={body} /></p>
           )}
           {(primaryCta || secondaryCta) && (
             <div className="flex flex-wrap gap-4">

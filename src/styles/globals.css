@@ -33,6 +33,11 @@
   --color-foreground: #1b1c19;
   --color-muted: #4d453d;
 
+  /* ── Word colours — editors pick these for words in text boxes; keep readable on light backgrounds ── */
+  --color-word-green: #2f5d3a;
+  --color-word-brown: #6b4a32;
+  --color-word-orange: #b4511a;
+
   /* ── Borders — use sparingly; "no 1px border" rule applies to section dividers ── */
   --color-border: #d0c5b9;
   --color-outline: #7f766c;

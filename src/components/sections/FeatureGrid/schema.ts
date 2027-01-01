@@ -1,5 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { MaterialIconPicker } from '../../../sanity/components/MaterialIconPicker'
+import { textLength } from '../../../lib/sanity/schemas/objects/richText'
+import { toPlainText } from '../../../lib/richText'
 
 export const featureGrid = defineType({
   name: 'featureGrid',
@@ -15,8 +17,8 @@ export const featureGrid = defineType({
     defineField({
       name: 'heading',
       title: 'Heading',
-      type: 'string',
-      validation: r => r.required().max(120),
+      type: 'richHeading',
+      validation: r => r.required().custom(textLength(120)),
     }),
     defineField({
       name: 'features',
@@ -32,12 +34,11 @@ export const featureGrid = defineType({
               type: 'string',
               components: { input: MaterialIconPicker },
             }),
-            defineField({ name: 'title', title: 'Title', type: 'string', validation: r => r.required().max(80) }),
+            defineField({ name: 'title', title: 'Title', type: 'richHeading', validation: r => r.required().custom(textLength(80)) }),
             defineField({
               name: 'description',
               title: 'Description',
-              type: 'text',
-              rows: 3,
+              type: 'richText',
               description: 'Optional. Supporting text shown beneath the feature title.',
             }),
             defineField({
@@ -55,7 +56,7 @@ export const featureGrid = defineType({
           ],
           preview: {
             select: { title: 'title' },
-            prepare: ({ title }) => ({ title: title || 'Feature', subtitle: 'Feature' }),
+            prepare: ({ title }) => ({ title: toPlainText(title) || 'Feature', subtitle: 'Feature' }),
           },
         },
       ],
@@ -63,6 +64,6 @@ export const featureGrid = defineType({
   ],
   preview: {
     select: { title: 'heading' },
-    prepare: ({ title }) => ({ title: title || 'Feature Grid', subtitle: 'Feature Grid Section' }),
+    prepare: ({ title }) => ({ title: toPlainText(title) || 'Feature Grid', subtitle: 'Feature Grid Section' }),
   },
 })

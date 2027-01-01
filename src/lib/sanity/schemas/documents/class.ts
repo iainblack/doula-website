@@ -28,9 +28,8 @@ export const classType = defineType({
     defineField({
       name: 'description',
       title: 'Description',
-      type: 'text',
+      type: 'richText',
       group: 'content',
-      rows: 3,
       description: 'A short description of what this class covers.',
     }),
     defineField({

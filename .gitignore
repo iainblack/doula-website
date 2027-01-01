@@ -36,6 +36,7 @@ next-env.d.ts
 
 # sanity
 schema.json
+sanity-backup-*.json
 
 # claude code
 .claude/settings.local.json

@@ -195,3 +195,11 @@ Add an entry here after completing Phase J of `/build-screen`.
 - **Schema type:** `footer` (singleton)
 - **File:** `src/components/layout/Footer/`
 - **Fields:** links[] (label, url), copyright (string)
+
+---
+
+## Formatted text
+
+Headings use the `richHeading` schema type and body text uses `richText` (`src/lib/sanity/schemas/objects/richText.tsx`). Both offer italics and the word colours defined in `globals.css` (`--color-word-*`). Render them with `<RichText value={...} />` and add `whitespace-pre-line` on body text. Use `toPlainText()` where plain text is needed, such as SEO or Studio previews.
+
+Content saved as plain strings still renders. `npm run convert:rich-text` converts it so it can be edited in the Studio. The seed scripts write plain strings, so run it after seeding.

@@ -1,4 +1,5 @@
 import { defineType, defineArrayMember } from 'sanity'
+import { wordColorDecorators } from './richText'
 
 export const portableTextBlock = defineType({
   name: 'portableTextBlock',
@@ -20,6 +21,7 @@ export const portableTextBlock = defineType({
           { title: 'Italic', value: 'em' },
           { title: 'Underline', value: 'underline' },
           { title: 'Code', value: 'code' },
+          ...wordColorDecorators,
         ],
         annotations: [
           {

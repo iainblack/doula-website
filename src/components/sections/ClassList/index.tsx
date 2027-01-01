@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { ClassActions } from './ClassActions'
+import { RichText } from '@/components/ui/RichText'
+import type { RichValue } from '@/lib/richText'
 
 type ClassEntry = {
   _id: string
@@ -7,7 +9,7 @@ type ClassEntry = {
   date?: string | null
   time?: string | null
   location?: string | null
-  description?: string | null
+  description?: RichValue
   price?: string | null
   ctaLabel?: string | null
   ctaUrl?: string | null
@@ -77,7 +79,7 @@ export function ClassList({ classes, registrationCounts = {} }: ClassListProps) 
                     </h2>
                   )}
                   {c.description && (
-                    <p className="text-muted leading-relaxed text-base whitespace-pre-line">{c.description}</p>
+                    <p className="text-muted leading-relaxed text-base whitespace-pre-line"><RichText value={c.description} /></p>
                   )}
                 </div>
 

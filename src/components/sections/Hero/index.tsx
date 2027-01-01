@@ -2,18 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor } from '@/lib/sanity/client'
 import type { Hero as HeroType } from '@/types/sanity.generated'
-
-function HeadlineWithEmphasis({ headline, emphasis }: { headline: string; emphasis: string }) {
-  const index = headline.indexOf(emphasis)
-  if (index === -1) return <>{headline}</>
-  return (
-    <>
-      {headline.slice(0, index)}
-      <span className="italic">{emphasis}</span>
-      {headline.slice(index + emphasis.length)}
-    </>
-  )
-}
+import { RichText } from '@/components/ui/RichText'
 
 export function Hero({
   headline,
@@ -36,13 +25,11 @@ export function Hero({
           </span>
         )}
         <h1 className="text-3xl sm:text-5xl md:text-7xl font-heading text-foreground mb-8 tracking-tight leading-[1.1]">
-          {headlineEmphasis && headline
-            ? <HeadlineWithEmphasis headline={headline} emphasis={headlineEmphasis} />
-            : headline}
+          <RichText value={headline} emphasis={headlineEmphasis} />
         </h1>
         {body && (
           <p className="max-w-2xl mx-auto text-lg text-muted font-light leading-relaxed whitespace-pre-line">
-            {body}
+            <RichText value={body} />
           </p>
         )}
       </header>
@@ -62,13 +49,11 @@ export function Hero({
             </span>
           )}
           <h1 className="font-heading text-3xl sm:text-5xl lg:text-7xl text-foreground leading-tight font-light mb-8">
-            {headlineEmphasis && headline
-              ? <HeadlineWithEmphasis headline={headline} emphasis={headlineEmphasis} />
-              : headline}
+            <RichText value={headline} emphasis={headlineEmphasis} />
           </h1>
           {body && (
             <p className="font-body text-lg text-muted max-w-lg mb-10 leading-relaxed whitespace-pre-line">
-              {body}
+              <RichText value={body} />
             </p>
           )}
           {(primaryCta || secondaryCta) && (
