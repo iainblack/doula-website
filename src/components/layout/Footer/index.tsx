@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { visibleLinks } from '@/lib/features'
 
 interface FooterLink {
   label: string
@@ -8,18 +9,20 @@ interface FooterLink {
 interface FooterData {
   links?: FooterLink[]
   copyright?: string
+  vatNumber?: string
 }
 
 export function Footer({ data }: { data: FooterData | null }) {
   const year = new Date().getFullYear()
+  const links = visibleLinks(data?.links)
 
   return (
     <footer className="border-t border-border bg-surface">
       <div className="max-w-[--max-width-content] mx-auto px-8 py-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {data?.links && data.links.length > 0 && (
+          {links.length > 0 && (
             <nav className="flex flex-wrap items-center justify-center md:justify-start gap-6">
-              {data.links.map((link, i) =>
+              {links.map((link, i) =>
                 link.url ? (
                   <Link
                     key={`${link.url}-${i}`}
@@ -37,9 +40,10 @@ export function Footer({ data }: { data: FooterData | null }) {
               )}
             </nav>
           )}
-          <p className="text-sm text-muted">
-            {data?.copyright || `© ${year} All rights reserved.`}
-          </p>
+          <div className="text-sm text-muted text-center md:text-right space-y-1">
+            <p>{data?.copyright || `© ${year} All rights reserved.`}</p>
+            {data?.vatNumber && <p>VAT ID: {data.vatNumber}</p>}
+          </div>
         </div>
       </div>
     </footer>

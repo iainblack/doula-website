@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import type { ContactDetail as ContactDetailType } from '@/types/sanity.generated'
 
 type ContactDetailProps = Omit<ContactDetailType, '_type'>
@@ -57,7 +58,7 @@ export function ContactDetail({
                 <div key={method._key ?? i} className="flex items-start gap-4">
                   {method.icon && (
                     <span
-                      className="material-symbols-outlined text-primary"
+                      className="material-symbols-outlined text-accent"
                       style={{ fontVariationSettings: "'wght' 300" }}
                     >
                       {method.icon}
@@ -88,7 +89,7 @@ export function ContactDetail({
 
         {/* Right — image with pull quote overlay */}
         {image?.image?.asset && (
-          <div className="w-full md:w-7/12 relative group">
+          <figure className="w-full md:w-7/12 relative group">
             <div className="aspect-[4/5] bg-surface-container-low overflow-hidden rounded-xl relative">
               <Image
                 src={urlFor(image.image).url()}
@@ -98,6 +99,11 @@ export function ContactDetail({
                 sizes="(max-width: 768px) 100vw, 58vw"
               />
             </div>
+            {/* Keeps clear of the pull quote, which overlaps the bottom-left corner */}
+            <ImageCaption
+              caption={image.caption}
+              className={pullQuote ? 'lg:ml-auto lg:w-1/2 lg:text-right' : ''}
+            />
             {pullQuote && (
               <div className="absolute -bottom-8 -left-8 md:-bottom-12 md:-left-12 p-8 md:p-12 bg-primary text-primary-foreground max-w-xs rounded-lg hidden lg:block">
                 <p className="font-heading text-xl italic font-light leading-relaxed">
@@ -105,7 +111,7 @@ export function ContactDetail({
                 </p>
               </div>
             )}
-          </div>
+          </figure>
         )}
       </div>
     </section>

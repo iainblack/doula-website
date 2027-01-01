@@ -8,6 +8,9 @@
   --color-primary-container: #c8b196;
   --color-on-primary-container: #54442e;
 
+  /* ── Accent — overlines, icons and small highlights; follows primary until a palette sets it ── */
+  --color-accent: var(--color-primary);
+
   /* ── Secondary — muted warm grey-brown ── */
   --color-secondary: #645d55;
   --color-secondary-foreground: #ffffff;

@@ -187,11 +187,11 @@ Add an entry here after completing Phase J of `/build-screen`.
 - **Status:** BUILT
 - **Schema type:** `navbar` (singleton)
 - **File:** `src/components/layout/Navbar/`
-- **Fields:** logo (image), links[] (label, url), cta (cta)
+- **Fields:** logo (image, shown with Site Settings → siteName to its right), links[] (label, url), cta (cta)
 - **Layout:** Fixed, glassmorphism (`bg-surface/80 backdrop-blur-md`). Brand name italic serif. `max-w-7xl px-8 py-6`.
 
 ### Footer
 - **Status:** BUILT (template default)
 - **Schema type:** `footer` (singleton)
 - **File:** `src/components/layout/Footer/`
-- **Fields:** links[] (label, url), copyright (string)
+- **Fields:** links[] (label, url), copyright (string), vatNumber (string, required)

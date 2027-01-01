@@ -1,5 +1,5 @@
 // ── Shared image projection ────────────────────────────────────────────────
-const imageProjection = `{ image{ asset->{ _id, url }, hotspot, crop }, alt }`
+const imageProjection = `{ image{ asset->{ _id, url }, hotspot, crop }, alt, caption }`
 
 // ── Home Page ──────────────────────────────────────────────────────────────
 export const homePageQuery = `*[_type == "homePage"][0]{
@@ -155,7 +155,7 @@ export const testimonialsPageQuery = `*[_type == "testimonialsPage"][0]{
       body,
       attribution,
       attributionDetail,
-      images[]{ image{ asset->{ _id, url }, hotspot, crop }, alt }
+      images[]{ image{ asset->{ _id, url }, hotspot, crop }, alt, caption }
     }
   },
   ctaBanner{
@@ -176,7 +176,7 @@ export const contactPageQuery = `*[_type == "contactPage"][0]{
     headlineEmphasis,
     body,
     contactMethods[]{ _key, icon, label, value, url },
-    image{ image{ asset->{ _id, url }, hotspot, crop }, alt },
+    image{ image{ asset->{ _id, url }, hotspot, crop }, alt, caption },
     pullQuote
   },
   contactForm{
@@ -188,6 +188,7 @@ export const contactPageQuery = `*[_type == "contactPage"][0]{
 
 // ── Navbar & Footer (fetched in site layout) ───────────────────────────────
 export const navbarQuery = `*[_type == "navbar"][0]{
+  "title": *[_type == "siteSettings"][0].siteName,
   logo{ asset->{ _id, url, metadata{ dimensions } }, hotspot, crop },
   links[]{ label, url },
   cta{ label, url, style, newTab }
@@ -195,7 +196,8 @@ export const navbarQuery = `*[_type == "navbar"][0]{
 
 export const footerQuery = `*[_type == "footer"][0]{
   links[]{ label, url },
-  copyright
+  copyright,
+  vatNumber
 }`
 
 // ── Class Registrations ────────────────────────────────────────────────────
@@ -238,6 +240,7 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0]{
 
 // ── Site theme ─────────────────────────────────────────────────────────────
 export const siteThemeQuery = `*[_type == "siteTheme"][0]{
+  palette,
   "colorPrimary": colorPrimary.hex,
   "colorPrimaryHover": colorPrimaryHover.hex,
   "colorPrimaryForeground": colorPrimaryForeground.hex,

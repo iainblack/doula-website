@@ -35,6 +35,13 @@ export const footer = defineType({
       type: 'string',
       description: 'Optional. Defaults to "© [year] All rights reserved." if left blank.',
     }),
+    defineField({
+      name: 'vatNumber',
+      title: 'VAT ID Number',
+      type: 'string',
+      description: 'Shown in the footer of every page. Enter the number only; "VAT ID:" is added in front of it.',
+      validation: (r) => r.required(),
+    }),
   ],
   preview: {
     prepare: () => ({ title: 'Footer' }),

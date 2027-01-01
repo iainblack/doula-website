@@ -5,6 +5,7 @@ import { VisualEditing } from 'next-sanity'
 import '@/styles/globals.css'
 import { sanityFetch } from '@/lib/sanity/fetch'
 import { siteThemeQuery } from '@/lib/sanity/queries'
+import { getPalette } from '@/lib/theme/palettes'
 
 // Heading font: Noto Serif — editorial, authoritative, warmth of serif
 const headingFont = Noto_Serif({
@@ -73,6 +74,11 @@ const THEME_VAR_MAP: Record<string, string> = {
 
 function buildThemeCss(theme?: Record<string, string | null> | null): string {
   if (!theme) return ''
+  const palette = getPalette(theme.palette)
+  if (palette) {
+    const vars = Object.entries(palette.colors).map(([name, hex]) => `  --color-${name}: ${hex};`)
+    return `:root {\n${vars.join('\n')}\n}`
+  }
   const declarations = Object.entries(THEME_VAR_MAP)
     .filter(([key]) => theme[key])
     .map(([key, cssVar]) => `  ${cssVar}: ${theme[key]};`)

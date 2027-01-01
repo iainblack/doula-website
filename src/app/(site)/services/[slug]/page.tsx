@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { client, urlFor } from '@/lib/sanity/client'
 import { servicePackageBySlugQuery, allServicePackageSlugsQuery } from '@/lib/sanity/queries'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import { PortableText } from '@/components/ui/PortableText'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -58,7 +59,7 @@ export default async function ServicePackagePage({
 
       {/* ── Hero Image ────────────────────────────────────────────────── */}
       {pkg.heroImage?.image?.asset && (
-        <div className="max-w-7xl mx-auto px-8 py-12">
+        <figure className="max-w-7xl mx-auto px-8 py-12">
           <div className="rounded-xl overflow-hidden">
             <Image
               src={urlFor(pkg.heroImage.image).width(1400).height(613).url()}
@@ -70,7 +71,8 @@ export default async function ServicePackagePage({
               sizes="(max-width: 768px) 100vw, 1400px"
             />
           </div>
-        </div>
+          <ImageCaption caption={pkg.heroImage.caption} className="text-center" />
+        </figure>
       )}
 
       {/* ── Body + Features ───────────────────────────────────────────── */}

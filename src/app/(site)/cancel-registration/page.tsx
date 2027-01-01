@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SHOW_CLASSES } from '@/lib/features'
 
 type Props = {
   searchParams: Promise<{ success?: string; error?: string }>
@@ -38,10 +39,10 @@ function CancelPage({ success, message }: { success: boolean; message: string })
         </h1>
         <p className="text-muted font-body mb-8">{message}</p>
         <Link
-          href="/classes"
+          href={SHOW_CLASSES ? '/classes' : '/'}
           className="bg-primary text-primary-foreground px-8 py-3 rounded-lg hover:opacity-90 transition-all font-body"
         >
-          View Classes
+          {SHOW_CLASSES ? 'View Classes' : 'Back to Home'}
         </Link>
       </div>
     </div>

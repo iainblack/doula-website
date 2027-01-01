@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import type { TestimonialQuote as TestimonialQuoteType } from '@/types/sanity.generated'
 
 export function TestimonialQuote({ quote, attribution, image, hasPillBackground }: TestimonialQuoteType) {
@@ -36,26 +37,29 @@ export function TestimonialQuote({ quote, attribution, image, hasPillBackground 
   }
 
   return (
-    <section data-testid="testimonial-quote-section" className="py-16 md:py-32 bg-surface text-center px-8">
+    <section data-testid="testimonial-quote-section" className="py-10 md:py-16 bg-surface text-center px-8">
       <div className="max-w-3xl mx-auto">
         <span
-          className="material-symbols-outlined text-primary-container text-6xl opacity-30 mb-8 block"
+          className="material-symbols-outlined text-primary-container text-6xl opacity-30 mb-4 block"
           aria-hidden="true"
         >
           format_quote
         </span>
         {image?.image?.asset && (
-          <div className="relative w-24 h-24 rounded-full overflow-hidden mx-auto mb-8">
-            <Image
-              src={urlFor(image.image).url()}
-              alt={image.alt ?? ''}
-              fill
-              className="object-cover"
-              sizes="96px"
-            />
-          </div>
+          <figure className="mb-6">
+            <div className="relative w-24 h-24 rounded-full overflow-hidden mx-auto">
+              <Image
+                src={urlFor(image.image).url()}
+                alt={image.alt ?? ''}
+                fill
+                className="object-cover"
+                sizes="96px"
+              />
+            </div>
+            <ImageCaption caption={image.caption} />
+          </figure>
         )}
-        <p className="font-heading text-3xl lg:text-4xl italic text-foreground leading-snug mb-10">
+        <p className="font-heading text-3xl lg:text-4xl italic text-foreground leading-snug mb-6">
           &ldquo;{quote}&rdquo;
         </p>
         {attribution && (

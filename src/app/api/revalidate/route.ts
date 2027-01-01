@@ -2,6 +2,22 @@ import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { parseBody } from 'next-sanity/webhook'
 
+// Every page is static, so publishing any of these has to refresh the site
+const SITE_CONTENT_TYPES = [
+  'navbar',
+  'footer',
+  'siteSettings',
+  'siteTheme',
+  'homePage',
+  'aboutPage',
+  'servicesPage',
+  'classesPage',
+  'testimonialsPage',
+  'contactPage',
+  'servicePackage',
+  'class',
+]
+
 export async function POST(req: NextRequest) {
   try {
     const { body, isValidSignature } = await parseBody<{
@@ -27,7 +43,7 @@ export async function POST(req: NextRequest) {
     } else if (body._type === 'post') {
       revalidatePath(`/blog/${body.slug?.current}`)
       revalidatePath('/blog')
-    } else if (['navbar', 'footer', 'siteSettings'].includes(body._type)) {
+    } else if (SITE_CONTENT_TYPES.includes(body._type)) {
       revalidatePath('/', 'layout')
     }
 

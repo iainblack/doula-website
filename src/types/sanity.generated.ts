@@ -19,6 +19,7 @@ export type SiteTheme = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
+  palette?: "forest" | "brown";
   colorPrimary?: Color;
   colorPrimaryHover?: Color;
   colorPrimaryForeground?: Color;
@@ -71,6 +72,7 @@ export type Footer = {
     _key: string;
   }>;
   copyright?: string;
+  vatNumber: string;
 };
 
 export type Navbar = {
