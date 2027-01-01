@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import type { HeroAbout as HeroAboutType } from '@/types/sanity.generated'
 
 function HeadlineWithEmphasis({ headline, emphasis }: { headline: string; emphasis: string }) {
@@ -21,7 +22,7 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
         {/* Left column — 7/12 text */}
         <div className="md:col-span-7 z-10">
           {overline && (
-            <span className="block text-primary font-body uppercase tracking-[0.2em] text-xs mb-6 font-medium">
+            <span className="block text-accent font-body uppercase tracking-[0.2em] text-xs mb-6 font-medium">
               {overline}
             </span>
           )}
@@ -39,7 +40,7 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
 
         {/* Right column — 5/12 portrait */}
         {image?.image?.asset && (
-          <div className="md:col-span-5 relative">
+          <figure className="md:col-span-5 relative">
             <div className="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl relative">
               <Image
                 src={urlFor(image.image).url()}
@@ -50,9 +51,10 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
                 priority
               />
             </div>
+            <ImageCaption caption={image.caption} />
             {/* Decorative blur circle */}
             <div className="absolute -bottom-8 -left-8 w-48 h-48 bg-tertiary-container/30 rounded-full blur-3xl -z-10" />
-          </div>
+          </figure>
         )}
       </div>
     </section>

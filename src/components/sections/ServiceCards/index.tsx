@@ -36,7 +36,7 @@ function FeaturedCard({ pkg }: { pkg: PackageData }) {
       <div className="flex-1 space-y-6">
         <div className="flex items-center gap-4">
           {pkg.icon && (
-            <span className="material-symbols-outlined text-primary text-3xl">{pkg.icon}</span>
+            <span className="material-symbols-outlined text-accent text-3xl">{pkg.icon}</span>
           )}
           <h2 className="text-3xl font-heading text-primary">{pkg.title}</h2>
         </div>
@@ -91,7 +91,7 @@ function CompactCard({ pkg }: { pkg: PackageData }) {
       <div className="space-y-6">
         <div className="flex items-center gap-4">
           {pkg.icon && (
-            <span className="material-symbols-outlined text-primary text-3xl">{pkg.icon}</span>
+            <span className="material-symbols-outlined text-accent text-3xl">{pkg.icon}</span>
           )}
           <h2 className="text-2xl font-heading text-primary">{pkg.title}</h2>
         </div>

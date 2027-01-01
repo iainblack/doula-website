@@ -9,7 +9,15 @@ export const siteSettings = defineType({
       name: 'siteName',
       title: 'Site Name',
       type: 'string',
+      description: 'Shown next to the logo in the header and in the browser tab.',
       validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'showClasses',
+      title: 'Show Classes & Workshops',
+      type: 'boolean',
+      description: 'Switch on to show the classes page and its menu links. Its content is kept while it is off.',
+      initialValue: false,
     }),
     defineField({
       name: 'siteDescription',

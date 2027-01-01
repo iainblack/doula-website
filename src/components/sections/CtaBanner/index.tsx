@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor } from '@/lib/sanity/client'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import type { CtaBanner as CtaBannerType } from '@/types/sanity.generated'
 
 function HeadingWithEmphasis({ heading, emphasis }: { heading: string; emphasis: string }) {
@@ -9,7 +10,7 @@ function HeadingWithEmphasis({ heading, emphasis }: { heading: string; emphasis:
   return (
     <>
       {heading.slice(0, index)}
-      <span className="italic text-primary">{emphasis}</span>
+      <span className="italic text-accent">{emphasis}</span>
       {heading.slice(index + emphasis.length)}
     </>
   )
@@ -28,7 +29,7 @@ export function CtaBanner({
       <div className="flex flex-col md:flex-row items-center gap-12 bg-surface-container-highest/50 p-1 rounded-2xl">
         {/* Image — 1/3 */}
         {image?.image?.asset && (
-          <div className="w-full md:w-1/3">
+          <figure className="w-full md:w-1/3">
             <div className="aspect-square rounded-xl overflow-hidden">
               <Image
                 src={urlFor(image.image).url()}
@@ -39,7 +40,8 @@ export function CtaBanner({
                 sizes="(max-width: 768px) 100vw, 33vw"
               />
             </div>
-          </div>
+            <ImageCaption caption={image.caption} className="px-3 pb-3" />
+          </figure>
         )}
 
         {/* Text — 2/3 */}

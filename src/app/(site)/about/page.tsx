@@ -12,8 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
   try {
     const page = await sanityFetch(aboutPageQuery)
     return {
-      title: page?.seo?.title,
-      description: page?.seo?.description,
+      // Left out when blank, so the site name and description from Settings apply
+      ...(page?.seo?.title && { title: page.seo.title }),
+      ...(page?.seo?.description && { description: page.seo.description }),
       openGraph: page?.seo?.ogImage
         ? { images: [{ url: urlFor(page.seo.ogImage).width(1200).url() }] }
         : undefined,

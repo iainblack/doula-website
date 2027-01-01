@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { urlFor } from '@/lib/sanity/client'
+import { visibleLinks } from '@/lib/features'
 
 interface NavLink {
   label: string
@@ -12,6 +13,8 @@ interface NavLink {
 }
 
 interface NavbarData {
+  title?: string
+  showClasses?: boolean
   logo?: any
   links?: NavLink[]
   cta?: {
@@ -25,6 +28,7 @@ interface NavbarData {
 export function Navbar({ data }: { data: NavbarData | null }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
+  const links = visibleLinks(data?.links, data?.showClasses).filter((link) => link.url)
 
   return (
     <nav className="fixed top-0 w-full z-50">
@@ -33,25 +37,26 @@ export function Navbar({ data }: { data: NavbarData | null }) {
       <div className="relative z-50 flex justify-between items-center px-8 py-3 max-w-7xl mx-auto">
 
         {/* Logo / Brand */}
-        <Link href="/" className="flex items-center">
-          {data?.logo?.asset ? (
+        <Link href="/" className="flex items-center gap-3 min-w-0">
+          {data?.logo?.asset && (
             <Image
               src={urlFor(data.logo).height(80).auto('format').url()}
-              alt="Logo"
+              alt=""
               width={240}
               height={80}
-              className="h-16 w-auto object-contain"
+              className="h-14 sm:h-16 w-auto shrink-0 object-contain"
               priority
             />
-          ) : (
-            <span className="text-2xl font-heading italic text-primary">The Mindful Doula</span>
           )}
+          <span className="text-lg sm:text-2xl leading-tight font-heading italic text-primary">
+            {data?.title || 'The Mindful Doula'}
+          </span>
         </Link>
 
         {/* Desktop nav links */}
-        {data?.links && data.links.length > 0 && (
+        {links.length > 0 && (
           <div className="hidden xl:flex items-center gap-8">
-            {data.links.filter(link => link.url).map((link, i) => {
+            {links.map((link, i) => {
               const isActive = pathname === link.url
               return (
                 <Link
@@ -79,7 +84,7 @@ export function Navbar({ data }: { data: NavbarData | null }) {
 
         {/* Hamburger button (mobile/tablet) */}
         <button
-          className="xl:hidden flex flex-col justify-center items-center gap-1.5 w-8 h-8"
+          className="xl:hidden shrink-0 flex flex-col justify-center items-center gap-1.5 w-8 h-8"
           onClick={() => setMenuOpen(prev => !prev)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
@@ -93,7 +98,7 @@ export function Navbar({ data }: { data: NavbarData | null }) {
       {/* Mobile/tablet dropdown */}
       {menuOpen && (
         <div className="xl:hidden bg-surface border-t border-border px-8 pb-6 flex flex-col gap-6 fixed inset-0 z-40 pt-20 overflow-y-auto">
-          {data?.links && data.links.filter(link => link.url).map((link, i) => {
+          {links.map((link, i) => {
             const isActive = pathname === link.url
             return (
               <Link

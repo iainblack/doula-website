@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { urlFor } from '@/lib/sanity/client'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import type { TestimonialGrid as TestimonialGridType } from '@/types/sanity.generated'
 
 type TestimonialItem = NonNullable<TestimonialGridType['testimonials']>[number]
@@ -8,7 +9,7 @@ type ImgItem = NonNullable<TestimonialItem['images']>[number]
 
 function StarRating({ count = 5 }: { count?: number }) {
   return (
-    <div className="flex items-center gap-1 text-primary">
+    <div className="flex items-center gap-1 text-accent">
       {Array.from({ length: count }).map((_, i) => (
         <span
           key={i}
@@ -33,13 +34,40 @@ function BodyParagraphs({ body, className }: { body: string; className?: string 
   )
 }
 
+function GridImage({
+  img,
+  frame,
+  sizes,
+  className,
+}: {
+  img: ImgItem
+  frame: string
+  sizes: string
+  className?: string
+}) {
+  return (
+    <figure className={className}>
+      <div className={`relative overflow-hidden rounded-xl ${frame}`}>
+        <Image
+          src={urlFor(img.image!).url()}
+          alt={img.alt ?? ''}
+          fill
+          className="object-cover"
+          sizes={sizes}
+        />
+      </div>
+      <ImageCaption caption={img.caption} />
+    </figure>
+  )
+}
+
 // Shared dynamic image grid — 1 fills space, 2–4 spaced evenly
 function TestimonialImageGrid({ imgs, className }: { imgs: ImgItem[]; className?: string }) {
   const count = imgs.length
 
   if (count === 1) {
     return (
-      <div className={`w-full ${className ?? ''}`}>
+      <figure className={`w-full ${className ?? ''}`}>
         <Image
           src={urlFor(imgs[0].image!).url()}
           alt={imgs[0].alt ?? ''}
@@ -48,7 +76,8 @@ function TestimonialImageGrid({ imgs, className }: { imgs: ImgItem[]; className?
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="w-full h-auto rounded-xl"
         />
-      </div>
+        <ImageCaption caption={imgs[0].caption} />
+      </figure>
     )
   }
 
@@ -56,15 +85,7 @@ function TestimonialImageGrid({ imgs, className }: { imgs: ImgItem[]; className?
     return (
       <div className={`grid grid-cols-2 gap-4 h-full ${className ?? ''}`}>
         {imgs.map((img, i) => (
-          <div key={i} className="relative aspect-[3/4] overflow-hidden rounded-xl">
-            <Image
-              src={urlFor(img.image!).url()}
-              alt={img.alt ?? ''}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 50vw, 25vw"
-            />
-          </div>
+          <GridImage key={i} img={img} frame="aspect-[3/4]" sizes="(max-width: 1024px) 50vw, 25vw" />
         ))}
       </div>
     )
@@ -74,26 +95,15 @@ function TestimonialImageGrid({ imgs, className }: { imgs: ImgItem[]; className?
     return (
       <div className={`grid grid-cols-2 gap-4 ${className ?? ''}`}>
         {/* Tall first image */}
-        <div className="row-span-2 relative aspect-[3/4] overflow-hidden rounded-xl">
-          <Image
-            src={urlFor(imgs[0].image!).url()}
-            alt={imgs[0].alt ?? ''}
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 50vw, 25vw"
-          />
-        </div>
+        <GridImage
+          img={imgs[0]}
+          frame="aspect-[3/4]"
+          sizes="(max-width: 1024px) 50vw, 25vw"
+          className="row-span-2"
+        />
         {/* Two stacked on the right */}
         {imgs.slice(1).map((img, i) => (
-          <div key={i} className="relative aspect-square overflow-hidden rounded-xl">
-            <Image
-              src={urlFor(img.image!).url()}
-              alt={img.alt ?? ''}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 25vw, 12vw"
-            />
-          </div>
+          <GridImage key={i} img={img} frame="aspect-square" sizes="(max-width: 1024px) 25vw, 12vw" />
         ))}
       </div>
     )
@@ -103,15 +113,7 @@ function TestimonialImageGrid({ imgs, className }: { imgs: ImgItem[]; className?
   return (
     <div className={`grid grid-cols-2 gap-4 ${className ?? ''}`}>
       {imgs.map((img, i) => (
-        <div key={i} className="relative aspect-square overflow-hidden rounded-xl">
-          <Image
-            src={urlFor(img.image!).url()}
-            alt={img.alt ?? ''}
-            fill
-            className="object-cover"
-            sizes="(max-width: 1024px) 50vw, 25vw"
-          />
-        </div>
+        <GridImage key={i} img={img} frame="aspect-square" sizes="(max-width: 1024px) 50vw, 25vw" />
       ))}
     </div>
   )
@@ -125,7 +127,7 @@ function AsymmetricLayout({ item }: { item: TestimonialItem }) {
       {/* Text */}
       <div className="lg:col-span-5 space-y-8 order-2 lg:order-1">
         {item.overline && (
-          <span className="font-body text-primary text-xs tracking-widest uppercase">
+          <span className="font-body text-accent text-xs tracking-widest uppercase">
             {item.overline}
           </span>
         )}
@@ -175,14 +177,14 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
 
       <div className="relative z-10 text-center space-y-10">
         {item.overline && (
-          <span className="font-body text-primary text-xs tracking-widest uppercase block">
+          <span className="font-body text-accent text-xs tracking-widest uppercase block">
             {item.overline}
           </span>
         )}
 
         {/* Avatar — only first image */}
         {imgs[0]?.image?.asset && (
-          <div className="flex justify-center mb-6">
+          <figure className="flex flex-col items-center mb-6">
             <div className="w-24 h-24 rounded-full border-4 border-surface overflow-hidden shadow-md relative">
               <Image
                 src={urlFor(imgs[0].image).url()}
@@ -192,7 +194,8 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
                 sizes="96px"
               />
             </div>
-          </div>
+            <ImageCaption caption={imgs[0].caption} />
+          </figure>
         )}
 
         {(item.rating ?? 5) > 0 && (
@@ -243,7 +246,7 @@ function GalleryGridLayout({ item }: { item: TestimonialItem }) {
       {/* Text */}
       <div className="space-y-8">
         {item.overline && (
-          <span className="font-body text-primary text-xs tracking-widest uppercase">
+          <span className="font-body text-accent text-xs tracking-widest uppercase">
             {item.overline}
           </span>
         )}

@@ -20,7 +20,7 @@ export function Certifications({ heading, subheading, items }: CertificationsTyp
               className="flex-shrink-0 w-72 snap-center bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/20 flex flex-col"
             >
               {cert.icon && (
-                <span className="material-symbols-outlined text-primary mb-4" style={{ fontSize: '32px' }}>
+                <span className="material-symbols-outlined text-accent mb-4" style={{ fontSize: '32px' }}>
                   {cert.icon}
                 </span>
               )}

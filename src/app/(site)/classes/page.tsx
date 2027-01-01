@@ -4,14 +4,17 @@ import { classesPageQuery, activeRegistrationsQuery } from '@/lib/sanity/queries
 import { Hero } from '@/components/sections/Hero'
 import { ClassList } from '@/components/sections/ClassList'
 import { NewsletterSignup } from '@/components/sections/NewsletterSignup'
+import { getShowClasses } from '@/lib/showClasses'
+import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
     const page = await sanityFetch(classesPageQuery)
     return {
-      title: page?.seo?.title,
-      description: page?.seo?.description,
+      // Left out when blank, so the site name and description from Settings apply
+      ...(page?.seo?.title && { title: page.seo.title }),
+      ...(page?.seo?.description && { description: page.seo.description }),
       openGraph: page?.seo?.ogImage
         ? { images: [{ url: urlFor(page.seo.ogImage).width(1200).url() }] }
         : undefined,
@@ -22,6 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ClassesPage() {
+  // While switched off, old links and bookmarks land on Services instead
+  if (!(await getShowClasses())) redirect('/services')
+
   let page = null
   let registrationCounts: Record<string, number> = {}
 

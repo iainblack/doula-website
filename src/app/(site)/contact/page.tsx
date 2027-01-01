@@ -1,6 +1,7 @@
 import { urlFor } from '@/lib/sanity/client'
 import { sanityFetch } from '@/lib/sanity/fetch'
 import { contactPageQuery } from '@/lib/sanity/queries'
+import { getShowClasses } from '@/lib/showClasses'
 import { ContactDetail } from '@/components/sections/ContactDetail'
 import { ContactForm } from '@/components/sections/ContactForm'
 import type { Metadata } from 'next'
@@ -9,8 +10,9 @@ export async function generateMetadata(): Promise<Metadata> {
   try {
     const page = await sanityFetch(contactPageQuery)
     return {
-      title: page?.seo?.title,
-      description: page?.seo?.description,
+      // Left out when blank, so the site name and description from Settings apply
+      ...(page?.seo?.title && { title: page.seo.title }),
+      ...(page?.seo?.description && { description: page.seo.description }),
       openGraph: page?.seo?.ogImage
         ? { images: [{ url: urlFor(page.seo.ogImage).width(1200).url() }] }
         : undefined,
@@ -44,10 +46,16 @@ export default async function ContactPage() {
     )
   }
 
+  // No "classes" enquiry topic while the classes page is hidden
+  const showClasses = await getShowClasses()
+  const subjectOptions = page.contactForm?.subjectOptions?.filter(
+    (option: { value?: string | null }) => showClasses || option.value !== 'classes',
+  )
+
   return (
     <>
       {page.contactDetail && <ContactDetail {...page.contactDetail} />}
-      {page.contactForm && <ContactForm {...page.contactForm} />}
+      {page.contactForm && <ContactForm {...page.contactForm} subjectOptions={subjectOptions} />}
     </>
   )
 }

@@ -9,7 +9,7 @@ export const navbar = defineType({
       name: 'logo',
       title: 'Logo Image',
       type: 'image',
-      description: 'Optional. Upload a logo image to replace the text brand name in the header.',
+      description: 'Optional. Shown in the header with the site name to its right. The name comes from Settings → Site Name.',
       options: { hotspot: true },
     }),
     defineField({

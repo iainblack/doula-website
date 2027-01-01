@@ -4,7 +4,8 @@ import { draftMode } from 'next/headers'
 import { VisualEditing } from 'next-sanity'
 import '@/styles/globals.css'
 import { sanityFetch } from '@/lib/sanity/fetch'
-import { siteThemeQuery } from '@/lib/sanity/queries'
+import { siteSettingsQuery, siteThemeQuery } from '@/lib/sanity/queries'
+import { getPalette } from '@/lib/theme/palettes'
 
 // Heading font: Noto Serif — editorial, authoritative, warmth of serif
 const headingFont = Noto_Serif({
@@ -22,12 +23,17 @@ const bodyFont = Inter({
 })
 
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Site Title',
-    template: '%s | Site Title',
-  },
-  description: 'Site description',
+// Browser tab title and search description come from Studio → Settings
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await sanityFetch<{ siteName?: string; siteDescription?: string } | null>(
+    siteSettingsQuery,
+  ).catch(() => null)
+  const name = settings?.siteName || 'The Mindful Doula'
+
+  return {
+    title: { default: name, template: `%s | ${name}` },
+    description: settings?.siteDescription,
+  }
 }
 
 export default async function RootLayout({
@@ -73,6 +79,11 @@ const THEME_VAR_MAP: Record<string, string> = {
 
 function buildThemeCss(theme?: Record<string, string | null> | null): string {
   if (!theme) return ''
+  const palette = getPalette(theme.palette)
+  if (palette) {
+    const vars = Object.entries(palette.colors).map(([name, hex]) => `  --color-${name}: ${hex};`)
+    return `:root {\n${vars.join('\n')}\n}`
+  }
   const declarations = Object.entries(THEME_VAR_MAP)
     .filter(([key]) => theme[key])
     .map(([key, cssVar]) => `  ${cssVar}: ${theme[key]};`)

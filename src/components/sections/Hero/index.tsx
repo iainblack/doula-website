@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { urlFor } from '@/lib/sanity/client'
+import { ImageCaption } from '@/components/ui/ImageCaption'
 import type { Hero as HeroType } from '@/types/sanity.generated'
 
 function HeadlineWithEmphasis({ headline, emphasis }: { headline: string; emphasis: string }) {
@@ -31,7 +32,7 @@ export function Hero({
     return (
       <header data-testid="hero-section" className="max-w-7xl mx-auto px-8 mb-20 text-center">
         {overline && (
-          <span className="block text-primary uppercase tracking-[0.2em] text-xs font-body font-semibold mb-4">
+          <span className="block text-accent uppercase tracking-[0.2em] text-xs font-body font-semibold mb-4">
             {overline}
           </span>
         )}
@@ -51,13 +52,13 @@ export function Hero({
   const hasImages = image?.image?.asset || accentImage?.image?.asset
 
   return (
-    <section data-testid="hero-section" className="relative lg:min-h-[--hero-min-height-lg] flex items-center px-8 lg:px-24 pb-12 md:pb-24 overflow-hidden bg-surface">
+    <section data-testid="hero-section" className="relative lg:min-h-[--hero-min-height-lg] flex items-center px-8 lg:px-24 pb-10 md:pb-16 overflow-hidden bg-surface">
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
         {/* Left column — text */}
         <div className={`z-10 ${hasImages ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3 text-center'}`}>
           {overline && (
-            <span className="font-body text-xs tracking-[--tracking-extra-wide] uppercase text-primary font-medium mb-6 block">
+            <span className="font-body text-xs tracking-[--tracking-extra-wide] uppercase text-accent font-medium mb-6 block">
               {overline}
             </span>
           )}
@@ -97,29 +98,39 @@ export function Hero({
 
         {/* Right column — overlapping images */}
         {hasImages && (
-          <div className="lg:col-span-6 relative pb-12 lg:pb-0">
+          <div className="lg:col-span-6 relative">
             {image?.image?.asset && (
-              <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
-                <Image
-                  src={urlFor(image.image).url()}
-                  alt={image.alt ?? ''}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  priority
+              <figure>
+                <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-2xl">
+                  <Image
+                    src={urlFor(image.image).url()}
+                    alt={image.alt ?? ''}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    priority
+                  />
+                </div>
+                {/* Keeps clear of the accent image, which overlaps the bottom-left corner */}
+                <ImageCaption
+                  caption={image.caption}
+                  className={accentImage?.image?.asset ? 'lg:ml-auto lg:w-1/3 lg:pl-2' : ''}
                 />
-              </div>
+              </figure>
             )}
             {accentImage?.image?.asset && (
-              <div className="absolute -bottom-12 -left-12 w-2/3 aspect-square rounded-xl overflow-hidden shadow-xl border-[--accent-image-border] border-surface hidden lg:block z-10">
-                <Image
-                  src={urlFor(accentImage.image).url()}
-                  alt={accentImage.alt ?? ''}
-                  fill
-                  className="object-cover"
-                  sizes="33vw"
-                />
-              </div>
+              <figure className="absolute -bottom-8 -left-12 w-2/3 hidden lg:block z-10">
+                <div className="relative aspect-square rounded-xl overflow-hidden shadow-xl border-[--accent-image-border] border-surface">
+                  <Image
+                    src={urlFor(accentImage.image).url()}
+                    alt={accentImage.alt ?? ''}
+                    fill
+                    className="object-cover"
+                    sizes="33vw"
+                  />
+                </div>
+                <ImageCaption caption={accentImage.caption} className="bg-surface/90 rounded px-2" />
+              </figure>
             )}
           </div>
         )}
