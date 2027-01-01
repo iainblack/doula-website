@@ -34,6 +34,15 @@ export const emailBlast = defineType({
       readOnly: true,
     }),
     defineField({
+      // Set by the Send Blast button using the editor's own Studio login. The send
+      // endpoint only accepts a blast that was requested in the last couple of minutes.
+      name: 'sendRequestedAt',
+      title: 'Send Requested At',
+      type: 'datetime',
+      readOnly: true,
+      hidden: true,
+    }),
+    defineField({
       name: 'sentAt',
       title: 'Sent At',
       type: 'datetime',
