@@ -31,31 +31,19 @@ const t = {
  * @param title    Large heading shown in the coloured header bar
  * @param subtitle Small all-caps label shown above the title (optional)
  * @param bodyHtml HTML for the main content area (no outer wrapper needed)
- * @param footerHtml HTML for the footer area (replaces default footer when provided)
- * @param siteUrl  Used in the default footer link
- * @param siteName Used in the default footer text
+ * @param footerHtml HTML for the footer area
  */
 export function wrapEmail({
   title,
   subtitle,
   bodyHtml,
   footerHtml,
-  siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
-  siteName = 'Gentle Roots Doula Services',
 }: {
   title: string
   subtitle?: string
   bodyHtml: string
-  footerHtml?: string
-  siteUrl?: string
-  siteName?: string
+  footerHtml: string
 }): string {
-  const resolvedFooter =
-    footerHtml ??
-    `<p style="margin:0;font-size:12px;color:${t.outline};line-height:1.6">
-       You received this email from <a href="${siteUrl}" style="color:${t.outline}">${siteName}</a>.
-     </p>`
-
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -85,7 +73,7 @@ export function wrapEmail({
         <!-- Footer -->
         <tr>
           <td style="background:${t.surfaceContainerLow};padding:24px 40px;border-top:1px solid ${t.surfaceContainerHighest}">
-            ${resolvedFooter}
+            ${footerHtml}
           </td>
         </tr>
 
@@ -249,9 +237,10 @@ export function buildBlastEmail(data: {
   body: string
   previewText?: string
   siteUrl: string
-  siteName?: string
+  /** Site Name from Sanity Settings */
+  siteName: string
 }): string {
-  const { body, previewText, siteUrl, siteName = 'Gentle Roots Doula Services' } = data
+  const { body, previewText, siteUrl, siteName } = data
 
   const bodyParagraphs = body
     .split('\n\n')
@@ -267,10 +256,8 @@ export function buildBlastEmail(data: {
     : ''
 
   return wrapEmail({
-    title: siteName,
+    title: escapeHtml(siteName),
     bodyHtml: preheader + bodyParagraphs,
-    siteUrl,
-    siteName,
     footerHtml: `<p style="margin:0;font-size:12px;color:${t.outline};line-height:1.6">
       You received this because you subscribed at <a href="${siteUrl}" style="color:${t.outline}">${siteUrl}</a>.
     </p>
