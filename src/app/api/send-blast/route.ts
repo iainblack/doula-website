@@ -37,8 +37,9 @@ export async function POST(request: NextRequest) {
     status: string
     _rev: string
     sendRequestedAt?: string
+    siteName?: string
   } | null>(
-    `*[_type == "emailBlast" && _id == $id][0]{ _id, _rev, subject, previewText, body, status, sendRequestedAt }`,
+    `*[_type == "emailBlast" && _id == $id][0]{ _id, _rev, subject, previewText, body, status, sendRequestedAt, "siteName": *[_id == "siteSettings"][0].siteName }`,
     { id }
   )
 
@@ -48,6 +49,10 @@ export async function POST(request: NextRequest) {
 
   if (!blast.subject || !blast.body) {
     return NextResponse.json({ error: 'Add a subject and body before sending' }, { status: 400 })
+  }
+
+  if (!blast.siteName) {
+    return NextResponse.json({ error: 'Add a Site Name in Settings before sending' }, { status: 400 })
   }
 
   if (blast.status === 'sent') {
@@ -73,7 +78,7 @@ export async function POST(request: NextRequest) {
   }
 
   // Build HTML — paragraphs separated by blank lines, {{email}} replaced by Resend at send time
-  const html = buildBlastEmail({ body: blast.body, previewText: blast.previewText, siteUrl })
+  const html = buildBlastEmail({ body: blast.body, previewText: blast.previewText, siteUrl, siteName: blast.siteName })
 
   // Create Resend broadcast
   const createRes = await fetch('https://api.resend.com/broadcasts', {

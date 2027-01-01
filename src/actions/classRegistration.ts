@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { revalidatePath } from 'next/cache'
 import { writeClient } from '@/lib/sanity/client'
+import { privateId } from '@/lib/sanity/privateId'
 import { Resend } from 'resend'
 import { buildConfirmationEmail, buildCancellationEmail } from '@/lib/email/template'
 
@@ -69,6 +70,7 @@ export async function registerForClass(formData: FormData): Promise<Registration
   const createdAt = new Date().toISOString()
 
   await writeClient.create({
+    _id: privateId('registration'),
     _type: 'classRegistration',
     classKey,
     className,
