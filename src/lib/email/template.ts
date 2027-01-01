@@ -96,6 +96,16 @@ export function wrapEmail({
 </html>`
 }
 
+/** Escapes visitor-supplied text so it can't add markup to an email. */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 /** Renders a labelled detail row for use inside a detail card table. */
 function detailRow(icon: string, label: string, value: string, link?: string | null, mapLink?: boolean): string {
   const valueHtml = link
@@ -131,7 +141,10 @@ export function buildContactNotificationEmail(data: {
   subject?: string
   message: string
 }): string {
-  const { name, email, subject, message } = data
+  const name = escapeHtml(data.name)
+  const email = escapeHtml(data.email)
+  const subject = data.subject ? escapeHtml(data.subject) : undefined
+  const message = escapeHtml(data.message)
 
   const bodyHtml = `
     <p style="margin:0 0 16px;font-size:16px;color:${t.foreground};line-height:1.6">

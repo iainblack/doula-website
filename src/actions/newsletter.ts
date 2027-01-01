@@ -3,6 +3,7 @@
 import { z } from 'zod'
 import { Resend } from 'resend'
 import { writeClient } from '@/lib/sanity/client'
+import { privateId } from '@/lib/sanity/privateId'
 
 const NewsletterSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -51,6 +52,7 @@ export async function subscribeNewsletter(formData: FormData): Promise<Newslette
       await writeClient.patch(existing._id).set({ status: 'active' }).commit()
     } else {
       await writeClient.create({
+        _id: privateId('subscriber'),
         _type: 'subscriber',
         email,
         subscribedAt: new Date().toISOString(),

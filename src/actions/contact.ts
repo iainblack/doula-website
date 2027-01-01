@@ -7,7 +7,8 @@ import { contactEmailQuery } from '@/lib/sanity/queries'
 import { buildContactNotificationEmail } from '@/lib/email/template'
 
 const ContactSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
+  // Collapse line breaks, since the name goes into the email subject line
+  name: z.string().transform((s) => s.replace(/\s+/g, ' ').trim()).pipe(z.string().min(1, 'Name is required')),
   email: z.string().email('Invalid email address'),
   subject: z.string().optional(),
   message: z.string().min(10, 'Message must be at least 10 characters'),
@@ -28,13 +29,20 @@ export async function submitContactForm(formData: FormData): Promise<ContactResu
   }
 
   // Prefer the email configured in Sanity Settings, fall back to env var
-  const to: string =
-    (await client.fetch<string | null>(contactEmailQuery)) ??
-    process.env.CONTACT_EMAIL_TO ??
-    ''
+  const configuredEmail = await client.fetch<string | null>(contactEmailQuery).catch((err) => {
+    console.error('Contact form: could not read the contact email from Sanity:', err)
+    return null
+  })
+  const to = configuredEmail || process.env.CONTACT_EMAIL_TO || ''
 
   if (!to) {
     console.error('No contact email configured (Sanity siteSettings.contactEmail or CONTACT_EMAIL_TO)')
+    return { error: 'Server configuration error. Please try again later.' }
+  }
+
+  // Checked here because the Resend constructor throws when the key is missing
+  if (!process.env.RESEND_API_KEY) {
+    console.error('Contact form: RESEND_API_KEY is not set')
     return { error: 'Server configuration error. Please try again later.' }
   }
 
@@ -55,7 +63,7 @@ export async function submitContactForm(formData: FormData): Promise<ContactResu
   })
 
   if (error) {
-    console.error('Resend error:', error)
+    console.error('Contact form: Resend rejected the email:', error)
     return { error: 'Failed to send message. Please try again.' }
   }
 
