@@ -1,6 +1,7 @@
 import { urlFor } from '@/lib/sanity/client'
 import { sanityFetch } from '@/lib/sanity/fetch'
 import { contactPageQuery } from '@/lib/sanity/queries'
+import { getShowClasses } from '@/lib/showClasses'
 import { ContactDetail } from '@/components/sections/ContactDetail'
 import { ContactForm } from '@/components/sections/ContactForm'
 import type { Metadata } from 'next'
@@ -45,10 +46,16 @@ export default async function ContactPage() {
     )
   }
 
+  // No "classes" enquiry topic while the classes page is hidden
+  const showClasses = await getShowClasses()
+  const subjectOptions = page.contactForm?.subjectOptions?.filter(
+    (option: { value?: string | null }) => showClasses || option.value !== 'classes',
+  )
+
   return (
     <>
       {page.contactDetail && <ContactDetail {...page.contactDetail} />}
-      {page.contactForm && <ContactForm {...page.contactForm} />}
+      {page.contactForm && <ContactForm {...page.contactForm} subjectOptions={subjectOptions} />}
     </>
   )
 }
