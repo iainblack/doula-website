@@ -189,6 +189,7 @@ export const contactPageQuery = `*[_type == "contactPage"][0]{
 // ── Navbar & Footer (fetched in site layout) ───────────────────────────────
 export const navbarQuery = `*[_type == "navbar"][0]{
   "title": *[_type == "siteSettings"][0].siteName,
+  "showClasses": *[_type == "siteSettings"][0].showClasses,
   logo{ asset->{ _id, url, metadata{ dimensions } }, hotspot, crop },
   links[]{ label, url },
   cta{ label, url, style, newTab }
@@ -197,7 +198,8 @@ export const navbarQuery = `*[_type == "navbar"][0]{
 export const footerQuery = `*[_type == "footer"][0]{
   links[]{ label, url },
   copyright,
-  vatNumber
+  vatNumber,
+  "showClasses": *[_type == "siteSettings"][0].showClasses
 }`
 
 // ── Class Registrations ────────────────────────────────────────────────────
@@ -237,6 +239,8 @@ export const siteSettingsQuery = `*[_type == "siteSettings"][0]{
   contactEmail,
   analyticsId
 }`
+
+export const showClassesQuery = `*[_type == "siteSettings"][0].showClasses`
 
 // ── Site theme ─────────────────────────────────────────────────────────────
 export const siteThemeQuery = `*[_type == "siteTheme"][0]{

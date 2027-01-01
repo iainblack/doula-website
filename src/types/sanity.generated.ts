@@ -37,6 +37,7 @@ export type SiteSettings = {
   _updatedAt: string;
   _rev: string;
   siteName: string;
+  showClasses?: boolean;
   siteDescription?: string;
   ogImage?: {
     asset?: {

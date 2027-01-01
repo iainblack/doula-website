@@ -14,6 +14,7 @@ interface NavLink {
 
 interface NavbarData {
   title?: string
+  showClasses?: boolean
   logo?: any
   links?: NavLink[]
   cta?: {
@@ -27,7 +28,7 @@ interface NavbarData {
 export function Navbar({ data }: { data: NavbarData | null }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
-  const links = visibleLinks(data?.links).filter((link) => link.url)
+  const links = visibleLinks(data?.links, data?.showClasses).filter((link) => link.url)
 
   return (
     <nav className="fixed top-0 w-full z-50">

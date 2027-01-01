@@ -14,7 +14,6 @@ import {
   ComposeIcon,
   ColorWheelIcon,
 } from '@sanity/icons'
-import { SHOW_CLASSES } from '../lib/features'
 import { AttendeesView } from './components/AttendeesView'
 
 export const structure: StructureResolver = (S) =>
@@ -42,7 +41,7 @@ export const structure: StructureResolver = (S) =>
                 .icon(StarIcon)
                 .child(S.document().schemaType('servicesPage').documentId('servicesPage')),
               S.listItem()
-                .title(SHOW_CLASSES ? 'Classes & Workshops Page' : 'Classes & Workshops Page (hidden)')
+                .title('Classes & Workshops Page')
                 .icon(CalendarIcon)
                 .child(S.document().schemaType('classesPage').documentId('classesPage')),
               S.listItem()

@@ -10,11 +10,12 @@ interface FooterData {
   links?: FooterLink[]
   copyright?: string
   vatNumber?: string
+  showClasses?: boolean
 }
 
 export function Footer({ data }: { data: FooterData | null }) {
   const year = new Date().getFullYear()
-  const links = visibleLinks(data?.links)
+  const links = visibleLinks(data?.links, data?.showClasses)
 
   return (
     <footer className="border-t border-border bg-surface">

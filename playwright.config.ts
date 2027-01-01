@@ -28,8 +28,8 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
-    // The classes page is hidden by default; its tests need it on
-    env: { NEXT_PUBLIC_SHOW_CLASSES: 'true' },
+    // The classes page can be switched off in Studio; its tests need it on
+    env: { FORCE_SHOW_CLASSES: 'true' },
     timeout: 60_000,
   },
 })

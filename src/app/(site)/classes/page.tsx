@@ -4,7 +4,7 @@ import { classesPageQuery, activeRegistrationsQuery } from '@/lib/sanity/queries
 import { Hero } from '@/components/sections/Hero'
 import { ClassList } from '@/components/sections/ClassList'
 import { NewsletterSignup } from '@/components/sections/NewsletterSignup'
-import { SHOW_CLASSES } from '@/lib/features'
+import { getShowClasses } from '@/lib/showClasses'
 import { redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -24,8 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ClassesPage() {
-  // Hidden for now — old links and bookmarks land on Services instead
-  if (!SHOW_CLASSES) redirect('/services')
+  // While switched off, old links and bookmarks land on Services instead
+  if (!(await getShowClasses())) redirect('/services')
 
   let page = null
   let registrationCounts: Record<string, number> = {}

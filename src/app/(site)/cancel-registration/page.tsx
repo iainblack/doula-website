@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { SHOW_CLASSES } from '@/lib/features'
+import { getShowClasses } from '@/lib/showClasses'
 
 type Props = {
   searchParams: Promise<{ success?: string; error?: string }>
@@ -25,7 +25,9 @@ export default async function CancelRegistrationPage({ searchParams }: Props) {
   )
 }
 
-function CancelPage({ success, message }: { success: boolean; message: string }) {
+async function CancelPage({ success, message }: { success: boolean; message: string }) {
+  const showClasses = await getShowClasses()
+
   return (
     <div className="flex items-center justify-center min-h-[60vh]">
       <div className="text-center max-w-md mx-auto px-6 py-16">
@@ -39,10 +41,10 @@ function CancelPage({ success, message }: { success: boolean; message: string })
         </h1>
         <p className="text-muted font-body mb-8">{message}</p>
         <Link
-          href={SHOW_CLASSES ? '/classes' : '/'}
+          href={showClasses ? '/classes' : '/'}
           className="bg-primary text-primary-foreground px-8 py-3 rounded-lg hover:opacity-90 transition-all font-body"
         >
-          {SHOW_CLASSES ? 'View Classes' : 'Back to Home'}
+          {showClasses ? 'View Classes' : 'Back to Home'}
         </Link>
       </div>
     </div>

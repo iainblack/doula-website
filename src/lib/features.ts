@@ -1,12 +1,14 @@
 /**
- * The Classes & Workshops page is hidden for now. Its content stays in Sanity.
- * To bring it back, set NEXT_PUBLIC_SHOW_CLASSES=true and redeploy.
+ * The Classes & Workshops page is shown only when "Show Classes & Workshops"
+ * is switched on in Studio → Settings. Its content is kept either way.
  */
-export const SHOW_CLASSES = process.env.NEXT_PUBLIC_SHOW_CLASSES === 'true'
 
 /** Drops links to the classes page from CMS-managed menus while it is hidden. */
-export function visibleLinks<T extends { url?: string | null }>(links?: T[] | null): T[] {
-  return (links ?? []).filter((link) => SHOW_CLASSES || !isClassesUrl(link.url))
+export function visibleLinks<T extends { url?: string | null }>(
+  links: T[] | null | undefined,
+  showClasses: boolean | null | undefined,
+): T[] {
+  return (links ?? []).filter((link) => showClasses || !isClassesUrl(link.url))
 }
 
 function isClassesUrl(url?: string | null): boolean {
