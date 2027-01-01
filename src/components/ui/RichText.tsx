@@ -3,7 +3,7 @@ import {
   type PortableTextComponents,
   type PortableTextMarkComponent,
 } from '@portabletext/react'
-import { WORD_COLORS, type RichValue } from '@/lib/richText'
+import { WORD_COLORS, toPlainText, type RichValue } from '@/lib/richText'
 
 const em: PortableTextMarkComponent = ({ children }) => <em className="italic">{children}</em>
 
@@ -39,8 +39,17 @@ interface RichTextProps {
   colors?: boolean
 }
 
-export function RichText({ value, emphasis, emphasisClassName = 'italic', colors = true }: RichTextProps) {
-  if (!value) return null
+/** Drops blank lines at the start and end, which would show up as extra space. */
+function trimBlankLines(value: RichValue): RichValue {
+  if (!value) return value
+  if (typeof value === 'string') return value.trim()
+  const hasText = value.map((block) => toPlainText([block]).trim() !== '')
+  return value.slice(Math.max(hasText.indexOf(true), 0), hasText.lastIndexOf(true) + 1)
+}
+
+export function RichText({ value: savedValue, emphasis, emphasisClassName = 'italic', colors = true }: RichTextProps) {
+  const value = trimBlankLines(savedValue)
+  if (!value?.length) return null
 
   if (typeof value === 'string') {
     const index = emphasis ? value.indexOf(emphasis) : -1

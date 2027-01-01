@@ -53,7 +53,7 @@ const block = (children) => ({ _type: 'block', _key: key(), style: 'normal', mar
 
 export function toBlocks(text, kind, emphasis, emphasisMarks = ['em']) {
   if (kind === T) {
-    return text.replace(/\r\n/g, '\n').split(/\n\n+/).filter((p) => p.trim()).map((p) => block([span(p)]))
+    return text.replace(/\r\n/g, '\n').trim().split(/\n\n+/).filter((p) => p.trim()).map((p) => block([span(p)]))
   }
   const line = text.replace(/\s*\n\s*/g, ' ').trim()
   if (!line) return []
