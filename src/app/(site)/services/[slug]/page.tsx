@@ -182,7 +182,7 @@ export async function generateMetadata({
 
   return {
     title: pkg.seo?.title ?? pkg.title,
-    description: pkg.seo?.description ?? pkg.tagline,
+    ...((pkg.seo?.description || pkg.tagline) && { description: pkg.seo?.description || pkg.tagline }),
     openGraph: pkg.heroImage?.image?.asset
       ? { images: [{ url: urlFor(pkg.heroImage.image).width(1200).url() }] }
       : undefined,
