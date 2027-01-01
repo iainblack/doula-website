@@ -77,7 +77,7 @@ export function ClassList({ classes, registrationCounts = {} }: ClassListProps) 
                     </h2>
                   )}
                   {c.description && (
-                    <p className="text-muted leading-relaxed text-base">{c.description}</p>
+                    <p className="text-muted leading-relaxed text-base whitespace-pre-line">{c.description}</p>
                   )}
                 </div>
 

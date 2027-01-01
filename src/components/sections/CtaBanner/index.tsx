@@ -50,7 +50,7 @@ export function CtaBanner({
               : heading}
           </h2>
           {body && (
-            <p className="text-muted mb-10 text-lg font-body leading-relaxed">{body}</p>
+            <p className="text-muted mb-10 text-lg font-body leading-relaxed whitespace-pre-line">{body}</p>
           )}
           {(primaryCta || secondaryCta) && (
             <div className="flex flex-wrap gap-4">

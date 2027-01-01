@@ -32,7 +32,7 @@ export function Faq({ heading, faqs }: FaqType) {
               </button>
               {isOpen && (
                 <div className="bg-surface-container-low p-6 rounded-lg mt-2">
-                  <p className="text-muted leading-relaxed font-body">{item.answer}</p>
+                  <p className="text-muted leading-relaxed font-body whitespace-pre-line">{item.answer}</p>
                 </div>
               )}
             </div>

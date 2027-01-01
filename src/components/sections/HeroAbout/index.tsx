@@ -31,7 +31,7 @@ export function HeroAbout({ overline, headline, headlineEmphasis, body, image }:
               : headline}
           </h1>
           {body && (
-            <p className="text-base md:text-xl text-muted leading-relaxed max-w-xl font-body">
+            <p className="text-base md:text-xl text-muted leading-relaxed max-w-xl font-body whitespace-pre-line">
               {body}
             </p>
           )}

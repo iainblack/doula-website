@@ -49,7 +49,7 @@ export function ContactDetail({
             </h1>
           )}
           {body && (
-            <p className="font-body text-lg text-muted leading-relaxed mb-12 max-w-md">{body}</p>
+            <p className="font-body text-lg text-muted leading-relaxed mb-12 max-w-md whitespace-pre-line">{body}</p>
           )}
           {contactMethods && contactMethods.length > 0 && (
             <div className="space-y-10">

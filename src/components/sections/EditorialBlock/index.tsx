@@ -33,12 +33,12 @@ export function EditorialBlock({
               <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-8 leading-tight">
                 {heading}
               </h2>
-              <p className="font-body text-on-surface-variant leading-relaxed text-lg text-muted">
+              <p className="font-body text-on-surface-variant leading-relaxed text-lg text-muted whitespace-pre-line">
                 {body}
               </p>
               {pullQuote && (
                 <blockquote className="mt-8 pl-6 border-l-2 border-primary">
-                  <p className="font-heading text-xl text-foreground italic leading-snug">
+                  <p className="font-heading text-xl text-foreground italic leading-snug whitespace-pre-line">
                     &ldquo;{pullQuote}&rdquo;
                   </p>
                 </blockquote>
@@ -67,11 +67,11 @@ export function EditorialBlock({
             <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-8">
               {heading}
             </h2>
-            <p className="font-body text-muted leading-relaxed text-lg">
+            <p className="font-body text-muted leading-relaxed text-lg whitespace-pre-line">
               {body}
             </p>
             {pullQuote && (
-              <blockquote className="mt-8 italic font-heading text-xl text-foreground">
+              <blockquote className="mt-8 italic font-heading text-xl text-foreground whitespace-pre-line">
                 &ldquo;{pullQuote}&rdquo;
               </blockquote>
             )}

@@ -27,7 +27,7 @@ function BodyParagraphs({ body, className }: { body: string; className?: string 
   return (
     <div className={`space-y-4 ${className ?? ''}`}>
       {paragraphs.map((p, i) => (
-        <p key={i}>{p}</p>
+        <p key={i} className="whitespace-pre-line">{p}</p>
       ))}
     </div>
   )
@@ -208,7 +208,7 @@ function EditorialCardLayout({ item }: { item: TestimonialItem }) {
         {paragraphs.length > 0 && (
           <div className="font-body text-muted text-lg leading-relaxed max-w-2xl mx-auto space-y-6">
             {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i} className="whitespace-pre-line">{p}</p>
             ))}
           </div>
         )}
@@ -253,7 +253,7 @@ function GalleryGridLayout({ item }: { item: TestimonialItem }) {
         {paragraphs.length > 0 && (
           <div className="text-muted text-lg leading-relaxed font-body space-y-4">
             {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i} className="whitespace-pre-line">{p}</p>
             ))}
           </div>
         )}

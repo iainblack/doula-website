@@ -26,7 +26,7 @@ export function Certifications({ heading, subheading, items }: CertificationsTyp
               )}
               <h3 className="font-heading text-xl mb-2">{cert.title}</h3>
               {cert.description && (
-                <p className="text-sm text-muted font-body mb-6 flex-grow leading-relaxed">
+                <p className="text-sm text-muted font-body mb-6 flex-grow leading-relaxed whitespace-pre-line">
                   {cert.description}
                 </p>
               )}

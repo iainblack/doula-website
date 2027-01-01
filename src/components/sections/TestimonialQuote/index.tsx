@@ -22,7 +22,7 @@ export function TestimonialQuote({ quote, attribution, image, hasPillBackground 
           >
             format_quote
           </span>
-          <blockquote className="text-2xl md:text-3xl font-heading italic text-on-primary-container leading-snug mb-8 relative z-10">
+          <blockquote className="text-2xl md:text-3xl font-heading italic text-on-primary-container leading-snug mb-8 relative z-10 whitespace-pre-line">
             &ldquo;{quote}&rdquo;
           </blockquote>
           {attribution && (
@@ -55,7 +55,7 @@ export function TestimonialQuote({ quote, attribution, image, hasPillBackground 
             />
           </div>
         )}
-        <p className="font-heading text-3xl lg:text-4xl italic text-foreground leading-snug mb-10">
+        <p className="font-heading text-3xl lg:text-4xl italic text-foreground leading-snug mb-10 whitespace-pre-line">
           &ldquo;{quote}&rdquo;
         </p>
         {attribution && (

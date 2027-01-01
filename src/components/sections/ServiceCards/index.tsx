@@ -41,7 +41,7 @@ function FeaturedCard({ pkg }: { pkg: PackageData }) {
           <h2 className="text-3xl font-heading text-primary">{pkg.title}</h2>
         </div>
         {pkg.summary && (
-          <p className="text-muted leading-relaxed">{pkg.summary}</p>
+          <p className="text-muted leading-relaxed whitespace-pre-line">{pkg.summary}</p>
         )}
         {pkg.features && pkg.features.length > 0 && (
           <ul className="space-y-3 font-body text-sm text-muted">
@@ -96,7 +96,7 @@ function CompactCard({ pkg }: { pkg: PackageData }) {
           <h2 className="text-2xl font-heading text-primary">{pkg.title}</h2>
         </div>
         {pkg.summary && (
-          <p className="text-muted text-sm leading-relaxed">{pkg.summary}</p>
+          <p className="text-muted text-sm leading-relaxed whitespace-pre-line">{pkg.summary}</p>
         )}
         {pkg.pullQuote && (
           <div className="space-y-3 pt-4">
@@ -132,7 +132,7 @@ function HighlightedCard({ pkg }: { pkg: PackageData }) {
       <div className="space-y-6 relative z-10">
         <h2 className="text-3xl font-heading">{pkg.title}</h2>
         {pkg.summary && (
-          <p className="leading-relaxed opacity-90 text-primary-foreground/90">{pkg.summary}</p>
+          <p className="leading-relaxed opacity-90 text-primary-foreground/90 whitespace-pre-line">{pkg.summary}</p>
         )}
         {pkg.features && pkg.features.length > 0 && (
           <ul className="space-y-2 text-sm">
@@ -161,7 +161,7 @@ function MediaCard({ pkg }: { pkg: PackageData }) {
       <div className="flex-1 space-y-4">
         <h2 className="text-2xl font-heading text-primary">{pkg.title}</h2>
         {pkg.summary && (
-          <p className="text-muted text-sm">{pkg.summary}</p>
+          <p className="text-muted text-sm whitespace-pre-line">{pkg.summary}</p>
         )}
         {pkg.sessions && pkg.sessions.length > 0 && (
           <div className="grid grid-cols-2 gap-4 pt-4">

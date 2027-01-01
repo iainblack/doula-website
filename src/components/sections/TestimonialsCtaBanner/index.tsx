@@ -18,7 +18,7 @@ export function TestimonialsCtaBanner({
           {heading}
         </h2>
         {body && (
-          <p className="text-on-primary-container text-lg max-w-xl mx-auto mb-12 font-body leading-relaxed">
+          <p className="text-on-primary-container text-lg max-w-xl mx-auto mb-12 font-body leading-relaxed whitespace-pre-line">
             {body}
           </p>
         )}

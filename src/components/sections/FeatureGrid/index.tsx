@@ -37,7 +37,7 @@ export function FeatureGrid({ overline, heading, features }: FeatureGridType) {
                   {feature.title}
                 </h3>
                 {feature.description && (
-                  <p className="font-body text-muted mb-8 leading-relaxed">
+                  <p className="font-body text-muted mb-8 leading-relaxed whitespace-pre-line">
                     {feature.description}
                   </p>
                 )}

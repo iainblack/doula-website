@@ -36,7 +36,7 @@ export function NewsletterSignup({ heading, body, buttonLabel }: NewsletterSignu
           <h2 className="font-heading text-3xl md:text-4xl mb-6">{heading}</h2>
         )}
         {body && (
-          <p className="text-muted mb-10">{body}</p>
+          <p className="text-muted mb-10 whitespace-pre-line">{body}</p>
         )}
         {submitted ? (
           <p className="text-primary font-body font-semibold">Thank you for subscribing!</p>

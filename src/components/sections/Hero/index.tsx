@@ -41,7 +41,7 @@ export function Hero({
             : headline}
         </h1>
         {body && (
-          <p className="max-w-2xl mx-auto text-lg text-muted font-light leading-relaxed">
+          <p className="max-w-2xl mx-auto text-lg text-muted font-light leading-relaxed whitespace-pre-line">
             {body}
           </p>
         )}
@@ -67,7 +67,7 @@ export function Hero({
               : headline}
           </h1>
           {body && (
-            <p className="font-body text-lg text-muted max-w-lg mb-10 leading-relaxed">
+            <p className="font-body text-lg text-muted max-w-lg mb-10 leading-relaxed whitespace-pre-line">
               {body}
             </p>
           )}
